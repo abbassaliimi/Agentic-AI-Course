@@ -39,20 +39,1260 @@
         .pillar-card { background: #f8f9fa; border: 1px solid #e1e4e8; border-top: 3px solid #6f42c1; border-radius: 6px; padding: 14px 16px; }
         .pillar-card h4 { margin-top: 0; color: #5a32a3; }
 
-        /* Diagram CSS */
-        .diagram-container { display: flex; flex-direction: column; align-items: center; background: #f8f9fa; padding: 30px; border-radius: 8px; margin: 25px 0; border: 1px solid #e1e4e8; }
-        .flow-row { display: flex; align-items: center; justify-content: center; gap: 15px; margin: 10px 0; width: 100%; }
-        .graph-box { background: #e1e4e8; padding: 20px; border-radius: 8px; display: flex; flex-direction: row; align-items: center; gap: 15px; border: 1px dashed #6a737d; }
-        .col { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-        .node { background: white; border: 2px solid #0366d6; padding: 12px 20px; border-radius: 6px; font-weight: bold; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.05); min-width: 150px; }
-        .node.ui { border-color: #0366d6; }
-        .node.brain { border-color: #0366d6; background: #f1f8ff; }
-        .node.db { border-color: #28a745; background: #dcffe4; }
-        .node.llm { border-color: #6f42c1; background: #f3f0ff; }
-        .node.tool { border-color: #d73a49; background: #ffeef0; }
-        .arrow { font-size: 24px; color: #586069; font-weight: bold; }
-        .arrow-vert { font-size: 24px; color: #586069; font-weight: bold; line-height: 1; margin: 5px 0; }
-        .label { font-size: 12px; color: #586069; text-align: center; margin-top: -5px; }
+        /* System Architecture Diagram (0.4) */
+        .arch-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 22px;
+            margin: 18px 0 10px;
+            box-sizing: border-box;
+        }
+        .arch-diagram *, .arch-diagram *::before, .arch-diagram *::after {
+            box-sizing: border-box;
+        }
+        .arch-layer {
+            width: 100%;
+            background: #ffffff;
+            border: 1.5px solid #d1d5da;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .arch-layer.layer-gateway {
+            background: #f1f8ff;
+            border-color: #0366d6;
+        }
+        .arch-layer.layer-runtime {
+            background: #ffffff;
+            border: 2px dashed #6a737d;
+            padding: 16px;
+        }
+        .arch-layer.layer-db {
+            background: #dcffe4;
+            border: 2px solid #28a745;
+        }
+        .arch-layer-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #586069;
+            margin-bottom: 10px;
+        }
+        .layer-gateway .arch-layer-label { color: #0366d6; }
+        .layer-db .arch-layer-label { color: #1a7f37; }
+
+        .arch-badge {
+            font-size: 10.5px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid currentColor;
+        }
+
+        /* Layer 1: Horizontal Row */
+        .arch-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Layers 2 & 3: Dual-Column Split inside Runtime */
+        .arch-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+            align-items: stretch;
+            gap: 8px;
+        }
+        .arch-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: 100%;
+        }
+
+        /* Dual Connectors between Runtime and PostgreSQL */
+        .arch-dual-conn {
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+            padding: 0 16px;
+        }
+
+        /* Layer 4: Dual Sub-Panels inside PostgreSQL */
+        .arch-db-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        /* Cards */
+        .arch-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: #ffffff;
+            border: 2px solid #d1d5da;
+            border-radius: 6px;
+            padding: 12px 14px;
+            height: 100%;
+        }
+        .arch-card.ui { border-color: #0366d6; }
+        .arch-card.orch { background: #e8f6f7; border-color: #1b7c83; }
+        .arch-card.llm { background: #f3f0ff; border-color: #6f42c1; }
+        .arch-card.tool { background: #ffeef0; border-color: #d73a49; }
+        .arch-card.db-sub { background: #ffffff; border-color: #28a745; }
+
+        .arch-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .arch-card-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #24292e;
+        }
+        .arch-card.ui .arch-card-title { color: #0366d6; }
+        .arch-card.orch .arch-card-title { color: #1b7c83; }
+        .arch-card.llm .arch-card-title { color: #5a32a3; }
+        .arch-card.tool .arch-card-title { color: #b31d28; }
+        .arch-card.db-sub .arch-card-title { color: #1a7f37; }
+
+        .arch-card-desc {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #24292e;
+        }
+        .arch-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: auto;
+            padding-top: 2px;
+        }
+        .arch-chip {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-size: 11.5px;
+            font-family: 'Fira Code', Consolas, monospace;
+            color: #24292e;
+        }
+        .arch-sub-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: #fafbfc;
+            border: 1.5px dashed #6f42c1;
+            border-radius: 6px;
+            padding: 10px;
+        }
+        .arch-sub-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #5a32a3;
+            text-align: center;
+        }
+
+        /* Connectors */
+        .arch-conn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #586069;
+            line-height: 1.25;
+        }
+        .arch-conn .sym {
+            font-size: 19px;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+        .arch-conn.pill {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 6px;
+            padding: 5px 10px;
+        }
+        .arch-conn.loop-edge {
+            color: #5a32a3;
+            padding: 2px 0;
+        }
+        .arch-spacer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: #6a737d;
+            font-weight: 600;
+        }
+        .arch-sym-mobile { display: none; }
+
+        @media (max-width: 700px) {
+            .arch-row,
+            .arch-split,
+            .arch-dual-conn,
+            .arch-db-grid {
+                grid-template-columns: 1fr;
+            }
+            .arch-dual-conn { padding: 0; }
+            .arch-spacer { display: none; }
+            .arch-sym-desktop { display: none; }
+            .arch-sym-mobile { display: inline; }
+        }
+
+        /* Environment Isolation Diagram */
+        .iso-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 22px;
+            margin: 18px 0 6px;
+        }
+        .iso-external {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px 16px;
+            background: #f3f0ff;
+            border: 1.5px dashed #6f42c1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .iso-section-title {
+            width: 100%;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #586069;
+            margin-bottom: 4px;
+            text-align: center;
+        }
+        .iso-external .iso-section-title { color: #5a32a3; }
+
+        .iso-workstation {
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #6a737d;
+            border-radius: 8px;
+            padding: 16px;
+            box-sizing: border-box;
+        }
+        .iso-boundaries {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin: 10px 0 14px;
+        }
+        .iso-box {
+            flex: 1 1 260px;
+            padding: 14px;
+            border-radius: 6px;
+            border: 2px dashed;
+        }
+        .iso-box.venv {
+            background: #f1f8ff;
+            border-color: #0366d6;
+        }
+        .iso-box.docker {
+            background: #dcffe4;
+            border-color: #28a745;
+        }
+        .iso-box-header {
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .iso-box.venv .iso-box-header { color: #0366d6; }
+        .iso-box.docker .iso-box-header { color: #1a7f37; }
+
+        .iso-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid currentColor;
+        }
+        .iso-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .iso-chip {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 4px;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-family: 'Fira Code', Consolas, monospace;
+            color: #24292e;
+        }
+        .iso-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            color: #586069;
+            font-weight: 600;
+        }
+        .iso-connector span.sym {
+            font-size: 20px;
+            line-height: 1;
+        }
+        .iso-os-layer {
+            background: #f6f8fa;
+            border: 1px solid #d1d5da;
+            border-radius: 5px;
+            padding: 8px 12px;
+            text-align: center;
+            font-size: 12px;
+            color: #586069;
+        }
+
+        /* ReAct Paradigm Diagram */
+        .react-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 22px;
+            margin: 18px 0 10px;
+            box-sizing: border-box;
+        }
+        .react-diagram *, .react-diagram *::before, .react-diagram *::after {
+            box-sizing: border-box;
+        }
+        .react-banner {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 6px;
+            border: 2px solid;
+        }
+        .react-banner.ingest {
+            background: #f1f8ff;
+            border-color: #0366d6;
+        }
+        .react-banner.terminate {
+            background: #dcffe4;
+            border-color: #28a745;
+        }
+        .react-loop {
+            width: 100%;
+            background: #ffffff;
+            border: 2px dashed #6f42c1;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .react-loop-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #5a32a3;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .react-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+            grid-template-areas:
+                "step2  arr23  step3"
+                "arr52  center arr34"
+                "step5  arr45  step4";
+            align-items: stretch;
+            gap: 8px 6px;
+            width: 100%;
+        }
+        .area-s2 { grid-area: step2; }
+        .area-a23 { grid-area: arr23; }
+        .area-s3 { grid-area: step3; }
+        .area-a34 { grid-area: arr34; }
+        .area-s4 { grid-area: step4; }
+        .area-a45 { grid-area: arr45; }
+        .area-s5 { grid-area: step5; }
+        .area-a52 { grid-area: arr52; }
+        .area-center { grid-area: center; }
+
+        .react-card {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 13px 14px;
+            border-radius: 6px;
+            border: 2px solid;
+            background: #ffffff;
+        }
+        .react-card.reason { background: #f3f0ff; border-color: #6f42c1; }
+        .react-card.action { background: #fff8c5; border-color: #e3b341; }
+        .react-card.observe { background: #ffeef0; border-color: #d73a49; }
+        .react-card.evaluate { background: #e8f6f7; border-color: #1b7c83; }
+
+        .react-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .react-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .react-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .ingest .react-title { color: #0366d6; }
+        .ingest .react-num { background: #0366d6; }
+        .reason .react-title { color: #5a32a3; }
+        .reason .react-num { background: #6f42c1; }
+        .action .react-title { color: #8a6400; }
+        .action .react-num { background: #c69500; }
+        .observe .react-title { color: #b31d28; }
+        .observe .react-num { background: #d73a49; }
+        .evaluate .react-title { color: #1b7c83; }
+        .evaluate .react-num { background: #1b7c83; }
+        .terminate .react-title { color: #1a7f37; }
+        .terminate .react-num { background: #28a745; }
+
+        .react-tag {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid currentColor;
+        }
+        .ingest .react-tag { color: #0366d6; }
+        .reason .react-tag { color: #5a32a3; }
+        .action .react-tag { color: #8a6400; }
+        .observe .react-tag { color: #b31d28; }
+        .evaluate .react-tag { color: #1b7c83; }
+        .terminate .react-tag { color: #1a7f37; }
+
+        .react-desc {
+            margin: 2px 0 4px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #24292e;
+        }
+        .react-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: auto;
+        }
+        .react-chip {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-size: 11.5px;
+            font-family: 'Fira Code', Consolas, monospace;
+            color: #24292e;
+            overflow-wrap: anywhere;
+        }
+        .react-conn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #586069;
+            line-height: 1.25;
+            padding: 4px 2px;
+        }
+        .react-conn .sym {
+            font-size: 19px;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+        .react-conn.retry {
+            background: #f3f0ff;
+            border: 1px dashed #6f42c1;
+            border-radius: 6px;
+            color: #5a32a3;
+            padding: 6px 10px;
+            align-self: center;
+        }
+        .react-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            align-self: center;
+            justify-self: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #f6f8fa;
+            border: 1.5px dashed #6a737d;
+            color: #586069;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.15;
+        }
+        .react-center .loop-icon {
+            font-size: 18px;
+            color: #6f42c1;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+        .sym-mobile { display: none; }
+
+        @media (max-width: 680px) {
+            .react-grid {
+                grid-template-columns: 1fr;
+                grid-template-areas:
+                    "step2"
+                    "arr23"
+                    "step3"
+                    "arr34"
+                    "step4"
+                    "arr45"
+                    "step5"
+                    "arr52";
+            }
+            .area-center { display: none; }
+            .sym-desktop { display: none; }
+            .sym-mobile { display: inline; }
+        }
+
+        /* End-to-End Request Lifecycle Trace Diagram (0.5) */
+        .trace-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 22px;
+            margin: 18px 0 10px;
+            box-sizing: border-box;
+        }
+        .trace-diagram *, .trace-diagram *::before, .trace-diagram *::after {
+            box-sizing: border-box;
+        }
+        .trace-title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #d1d5da;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #586069;
+        }
+        .trace-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 600;
+            font-size: 10.5px;
+        }
+        .trace-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 10px;
+            padding: 2px 8px;
+            color: #24292e;
+        }
+        .trace-dot::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .trace-dot.tg::before { background: #0366d6; }
+        .trace-dot.db::before { background: #28a745; }
+        .trace-dot.llm::before { background: #6f42c1; }
+        .trace-dot.tool::before { background: #d73a49; }
+        .trace-dot.orch::before { background: #1b7c83; }
+
+        .trace-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 6px;
+            border: 2px solid;
+        }
+        .trace-banner.start {
+            background: #f1f8ff;
+            border-color: #0366d6;
+        }
+        .trace-banner.finish {
+            background: #dcffe4;
+            border-color: #28a745;
+        }
+        .trace-banner-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0366d6;
+        }
+        .trace-banner.finish .trace-banner-label {
+            color: #1a7f37;
+        }
+        .trace-bubble {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 14px;
+            padding: 6px 12px;
+            font-size: 12.5px;
+            color: #24292e;
+            font-style: italic;
+        }
+
+        .trace-timeline {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-left: 34px;
+            margin: 4px 0;
+        }
+        .trace-timeline::before {
+            content: "";
+            position: absolute;
+            left: 13px;
+            top: 14px;
+            bottom: 14px;
+            width: 2px;
+            background: #d1d5da;
+        }
+
+        .trace-step {
+            position: relative;
+            background: #ffffff;
+            border: 1.5px solid #d1d5da;
+            border-left: 4px solid #0366d6;
+            border-radius: 6px;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .trace-step.c-tg   { border-left-color: #0366d6; background: #fbfdff; }
+        .trace-step.c-db   { border-left-color: #28a745; background: #f6fff8; }
+        .trace-step.c-llm  { border-left-color: #6f42c1; background: #faf8ff; }
+        .trace-step.c-tool { border-left-color: #d73a49; background: #fffafb; }
+        .trace-step.c-orch { border-left-color: #1b7c83; background: #f4fbfb; }
+
+        .trace-num {
+            position: absolute;
+            left: -34px;
+            top: 12px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #ffffff;
+            background: #0366d6;
+            box-shadow: 0 0 0 3px #f8f9fa;
+        }
+        .c-tg .trace-num   { background: #0366d6; }
+        .c-db .trace-num   { background: #28a745; }
+        .c-llm .trace-num  { background: #6f42c1; }
+        .c-tool .trace-num { background: #d73a49; }
+        .c-orch .trace-num { background: #1b7c83; }
+
+        .trace-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .trace-step-title {
+            font-weight: 700;
+            font-size: 13px;
+            color: #24292e;
+        }
+        .c-tg .trace-step-title   { color: #0366d6; }
+        .c-db .trace-step-title   { color: #1a7f37; }
+        .c-llm .trace-step-title  { color: #5a32a3; }
+        .c-tool .trace-step-title { color: #b31d28; }
+        .c-orch .trace-step-title { color: #1b7c83; }
+
+        .trace-route {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            color: #586069;
+        }
+        .trace-route .arr {
+            color: #24292e;
+            font-weight: 700;
+        }
+
+        .trace-desc {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #24292e;
+        }
+        .trace-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .trace-chip {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-size: 11.5px;
+            font-family: 'Fira Code', Consolas, monospace;
+            color: #24292e;
+            overflow-wrap: anywhere;
+        }
+        .trace-loop-note {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            align-self: flex-start;
+            margin-top: 2px;
+            padding: 3px 9px;
+            border-radius: 4px;
+            background: #f3f0ff;
+            border: 1px dashed #6f42c1;
+            color: #5a32a3;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 680px) {
+            .trace-diagram { padding: 14px; }
+            .trace-timeline { padding-left: 28px; }
+            .trace-timeline::before { left: 10px; }
+            .trace-num { left: -28px; width: 22px; height: 22px; font-size: 11px; }
+        }
+
+        /* Graph-Based Control Flow & State Reducers Diagram (Module 2) */
+        .lg-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 18px 0 6px;
+            box-sizing: border-box;
+        }
+        .lg-diagram *, .lg-diagram *::before, .lg-diagram *::after {
+            box-sizing: border-box;
+        }
+        .lg-panel {
+            width: 100%;
+            background: #ffffff;
+            border: 2px solid #d1d5da;
+            border-radius: 8px;
+            padding: 14px 16px;
+        }
+        .lg-panel.state-panel {
+            background: #f1f8ff;
+            border-color: #0366d6;
+        }
+        .lg-panel.machine-panel {
+            background: #ffffff;
+            border: 2px dashed #6a737d;
+        }
+        .lg-panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .lg-panel-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #586069;
+        }
+        .state-panel .lg-panel-title { color: #0366d6; }
+        .lg-badge {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid currentColor;
+        }
+        .lg-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+        .lg-num.blue   { background: #0366d6; }
+        .lg-num.purple { background: #6f42c1; }
+        .lg-num.amber  { background: #c69500; }
+        .lg-num.red    { background: #d73a49; }
+        .lg-num.green  { background: #28a745; }
+
+        /* Part 1: State Reducer Equation Row */
+        .lg-reducer-flow {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.15fr);
+            align-items: center;
+            gap: 8px;
+        }
+        .lg-mem-box {
+            background: #ffffff;
+            border: 1.5px solid #c8e1ff;
+            border-radius: 6px;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            height: 100%;
+        }
+        .lg-mem-box.result {
+            background: #e8f6f7;
+            border-color: #1b7c83;
+        }
+        .lg-mem-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: #586069;
+        }
+        .lg-mem-box.result .lg-mem-label { color: #1b7c83; }
+        .lg-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .lg-chip {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 11px;
+            font-family: 'Fira Code', Consolas, monospace;
+            color: #24292e;
+            overflow-wrap: anywhere;
+        }
+        .lg-chip.new-msg {
+            background: #fff8c5;
+            border-color: #e3b341;
+            color: #735c0f;
+            font-weight: 600;
+        }
+        .lg-op {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1b7c83;
+            line-height: 1.2;
+        }
+        .lg-op .sym {
+            font-size: 18px;
+            line-height: 1;
+        }
+        .lg-op-pill {
+            background: #e8f6f7;
+            border: 1px solid #1b7c83;
+            border-radius: 10px;
+            padding: 2px 7px;
+            font-size: 10.5px;
+            font-family: 'Fira Code', Consolas, monospace;
+            margin-bottom: 2px;
+        }
+        .lg-note {
+            margin: 8px 0 0;
+            font-size: 11.5px;
+            color: #24292e;
+            text-align: center;
+        }
+
+        /* Shared State Bus Connector */
+        .lg-bus {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #0366d6;
+            border-radius: 14px;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #0366d6;
+            text-align: center;
+        }
+
+        /* Part 2 & 3: State Machine Flow */
+        .lg-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+        }
+        .lg-start-pill {
+            background: #24292e;
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 4px 14px;
+            font-size: 11.5px;
+            font-weight: 700;
+            font-family: 'Fira Code', Consolas, monospace;
+        }
+        .lg-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #586069;
+            line-height: 1.2;
+            text-align: center;
+        }
+        .lg-arrow .sym {
+            font-size: 17px;
+            line-height: 1;
+        }
+        .lg-node {
+            width: 100%;
+            max-width: 560px;
+            border-radius: 6px;
+            border: 2px solid;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .lg-node.agent {
+            background: #f3f0ff;
+            border-color: #6f42c1;
+        }
+        .lg-node.edge {
+            background: #fff8c5;
+            border-color: #e3b341;
+            border-style: dashed;
+        }
+        .lg-node.tools {
+            max-width: none;
+            background: #ffeef0;
+            border-color: #d73a49;
+            height: 100%;
+        }
+        .lg-node.end-node {
+            max-width: none;
+            background: #dcffe4;
+            border-color: #28a745;
+            height: 100%;
+        }
+        .lg-node-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .lg-node-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .agent .lg-node-title    { color: #5a32a3; }
+        .edge .lg-node-title     { color: #8a6400; }
+        .tools .lg-node-title    { color: #b31d28; }
+        .end-node .lg-node-title { color: #1a7f37; }
+        .agent .lg-badge    { color: #5a32a3; }
+        .edge .lg-badge     { color: #8a6400; }
+        .tools .lg-badge    { color: #b31d28; }
+        .end-node .lg-badge { color: #1a7f37; }
+
+        .lg-node-desc {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #24292e;
+        }
+
+        /* Two Conditional Branches */
+        .lg-branches {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+            align-items: stretch;
+        }
+        .lg-branch-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .lg-branch-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            border: 1.5px solid;
+            text-align: center;
+        }
+        .lg-branch-tag.cont {
+            background: #ffeef0;
+            border-color: #d73a49;
+            color: #b31d28;
+        }
+        .lg-branch-tag.stop {
+            background: #dcffe4;
+            border-color: #28a745;
+            color: #1a7f37;
+        }
+        .lg-loop-back {
+            width: 100%;
+            background: #f3f0ff;
+            border: 1.5px dashed #6f42c1;
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #5a32a3;
+            text-align: center;
+        }
+
+        .lg-sym-mobile { display: none; }
+
+        @media (max-width: 680px) {
+            .lg-diagram { padding: 14px; }
+            .lg-reducer-flow { grid-template-columns: 1fr; }
+            .lg-branches { grid-template-columns: 1fr; }
+            .lg-sym-desktop { display: none; }
+            .lg-sym-mobile { display: inline; }
+        }
+
+        /* Multi-Tool & Image Delivery Diagram (Module 5) */
+        .mt-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 18px 0 6px;
+            box-sizing: border-box;
+        }
+        .mt-diagram *, .mt-diagram *::before, .mt-diagram *::after {
+            box-sizing: border-box;
+        }
+        .mt-title-bar {
+            width: 100%;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #5a32a3;
+            text-align: center;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #d1d5da;
+        }
+        .mt-box {
+            width: 100%;
+            border-radius: 6px;
+            border: 2px solid;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            background: #ffffff;
+        }
+        .mt-box.llm    { background: #f3f0ff; border-color: #6f42c1; }
+        .mt-box.sql    { background: #fff8c5; border-color: #e3b341; height: 100%; }
+        .mt-box.chart  { background: #ffeef0; border-color: #d73a49; height: 100%; }
+        .mt-box.bot    { background: #f1f8ff; border-color: #0366d6; }
+        .mt-box.output { background: #dcffe4; border-color: #28a745; }
+
+        .mt-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .mt-title {
+            font-weight: 700;
+            font-size: 13px;
+        }
+        .mt-box.llm .mt-title    { color: #5a32a3; }
+        .mt-box.sql .mt-title    { color: #8a6400; }
+        .mt-box.chart .mt-title  { color: #b31d28; }
+        .mt-box.bot .mt-title    { color: #0366d6; }
+        .mt-box.output .mt-title { color: #1a7f37; }
+
+        .mt-badge {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid currentColor;
+        }
+        .mt-box.llm .mt-badge    { color: #5a32a3; }
+        .mt-box.sql .mt-badge    { color: #8a6400; }
+        .mt-box.chart .mt-badge  { color: #b31d28; }
+        .mt-box.bot .mt-badge    { color: #0366d6; }
+        .mt-box.output .mt-badge { color: #1a7f37; }
+
+        .mt-desc {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.45;
+            color: #24292e;
+        }
+        .mt-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: auto;
+        }
+        .mt-chip {
+            background: #ffffff;
+            border: 1px solid #d1d5da;
+            border-radius: 4px;
+            padding: 3px 7px;
+            font-size: 11px;
+            font-family: 'Fira Code', Consolas, monospace;
+            color: #24292e;
+            overflow-wrap: anywhere;
+        }
+        .mt-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            width: 100%;
+            align-items: stretch;
+        }
+        .mt-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .mt-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #586069;
+            line-height: 1.25;
+        }
+        .mt-arrow .sym {
+            font-size: 18px;
+            line-height: 1;
+        }
+        @media (max-width: 680px) {
+            .mt-diagram { padding: 14px; }
+            .mt-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -61,66 +1301,124 @@
         <p class="author">by Abbas Saliimi Lokman</p>
     </div>
     <p><strong>Stack:</strong> Python, LangGraph, python-telegram-bot, PostgreSQL, Docker</p>
-    <p><strong>Course Objective:</strong> Move beyond single-prompt LLM wrappers by engineering a production-grade, stateful AI agent capable of multi-turn memory persistence, asynchronous chat delivery via Telegram, and autonomous tool execution with self-correcting SQL data analysis.</p>
+    <p><strong>Course Objective:</strong> Move past simple single-prompt LLM wrappers by building a production-ready AI agent with lasting multi-turn memory, async chat replies through Telegram, and tools it can run on its own for self-correcting SQL data analysis and chart image generation.</p>
     
-    <h2>Module 00: Preliminary Environment Setup</h2>
+    <h2>Module 00: Initial Environment Setup</h2>
     <div class="theory-box">
         <h3>Module Overview: Why Environment Isolation Matters</h3>
-        <p>Agentic applications sit at the intersection of <strong>application code</strong> (Python orchestration), <strong>external network APIs</strong> (LLMs and messaging webhooks), and <strong>stateful infrastructure</strong> (databases). Before writing agent logic, we establish two clean boundaries on your workstation:</p>
+        <p>Agentic apps combine <strong>application code</strong> (Python workflow code), <strong>external network APIs</strong> (LLMs and messaging webhooks), and <strong>stateful infrastructure</strong> (databases). Before writing any agent code, we set up two clean boundaries on your computer:</p>
         <ul>
-            <li><strong>Application Runtime Isolation (Python + Virtual Environments):</strong> Keeps project dependencies (such as specific versions of <span class="inline-code">langgraph</span> and <span class="inline-code">psycopg</span>) decoupled from your operating system's global Python installation.</li>
-            <li><strong>Infrastructure Isolation (Docker Containers):</strong> Runs PostgreSQL inside a lightweight, disposable Linux container so you never have to manually configure OS-level database services, system users, or background daemons.</li>
+            <li><strong>Application Runtime Isolation (Python + Virtual Environments):</strong> Keeps project dependencies (such as specific versions of <span class="inline-code">langgraph</span> and <span class="inline-code">psycopg</span>) separate from your operating system's main Python installation.</li>
+            <li><strong>Infrastructure Isolation (Docker Containers):</strong> Runs PostgreSQL inside a lightweight, easy-to-replace Linux container so you never have to set up OS-level database services, system users, or background services by hand.</li>
         </ul>
+        <div class="iso-diagram">
+        <!-- External Network Layer -->
+            <div class="iso-external">
+                <div class="iso-section-title">External Network APIs (Cloud)</div>
+                <div class="iso-chip">LLM API (Groq / OpenAI)</div>
+                <div class="iso-chip">Telegram Bot API</div>
+            </div>
+
+            <div class="iso-connector">
+                <span class="sym">↕</span>
+                <span>HTTPS / Async Polling</span>
+            </div>
+
+            <!-- Local Workstation Layer -->
+            <div class="iso-workstation">
+                <div class="iso-section-title">Your Workstation (Windows / macOS / Linux)</div>
+
+                <div class="iso-boundaries">
+                    <!-- Boundary 1: Python venv -->
+                    <div class="iso-box venv">
+                        <div class="iso-box-header">
+                            <span>Application Runtime</span>
+                            <span class="iso-tag">Python venv</span>
+                        </div>
+                        <div class="iso-chips">
+                            <span class="iso-chip">agent.py</span>
+                            <span class="iso-chip">bot.py</span>
+                            <span class="iso-chip">langgraph</span>
+                            <span class="iso-chip">psycopg</span>
+                        </div>
+                    </div>
+
+                    <div class="iso-connector">
+                        <span class="sym">↔</span>
+                        <span>localhost:5432</span>
+                    </div>
+
+                    <!-- Boundary 2: Docker Container -->
+                    <div class="iso-box docker">
+                        <div class="iso-box-header">
+                            <span>Stateful Infrastructure</span>
+                            <span class="iso-tag">Docker Container</span>
+                        </div>
+                        <div class="iso-chips">
+                            <span class="iso-chip">postgres:15</span>
+                            <span class="iso-chip">Isolated Linux FS</span>
+                            <span class="iso-chip">Port 5432</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Untouched Host OS Layer -->
+                <div class="iso-os-layer">
+                    <strong>Host OS Layer (Clean &amp; Untouched):</strong> Global Python &bull; Native OS Services &bull; System Daemons
+                </div>
+            </div>
+        </div>
     </div>
 
+
     <div class="warning-box">
-        <strong>Important:</strong> If you are starting from a completely fresh machine, you must install the foundational runtime engines before writing any Python code.
+        <strong>Important:</strong> If you are starting from a completely fresh machine, you must install the core base software before writing any Python code.
     </div>
     
     <div class="step">
         <h3>Step 0.1: Install Python (System Runtime)</h3>
-        <p>You need <strong>Python 3.10 or higher</strong> because modern agent frameworks rely heavily on asynchronous execution (<span class="inline-code">asyncio</span>) and strict type annotations (<span class="inline-code">TypedDict</span>, <span class="inline-code">Annotated</span>) introduced and stabilized in Python 3.10+.</p>
+        <p>You need <strong>Python 3.10 or higher</strong> because modern agent frameworks rely heavily on asynchronous execution (<span class="inline-code">asyncio</span>) and strict type annotations (<span class="inline-code">TypedDict</span>, <span class="inline-code">Annotated</span>) added and made stable in Python 3.10+.</p>
         <ul>
-            <li><strong>Windows/Mac:</strong> Go to <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a> and run the installer. <strong>Crucial for Windows:</strong> Check the box that says <em>"Add python.exe to PATH"</em> during installation so your terminal can locate the Python binary from any directory.</li>
+            <li><strong>Windows/Mac:</strong> Go to <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a> and run the installer. <strong>Important for Windows:</strong> Check the box that says <em>"Add python.exe to PATH"</em> during setup so your terminal can find Python from any folder.</li>
             <li><strong>Linux (Ubuntu/Debian):</strong> Run <code>sudo apt update && sudo apt install python3 python3-venv python3-pip</code> (Note: Debian-based distributions package <span class="inline-code">venv</span> separately from the core Python runtime).</li>
         </ul>
     </div>
 
     <div class="step">
         <h3>Step 0.2: Install Docker Engine</h3>
-        <p>Docker packages software and all its filesystem dependencies into standardized units called <strong>containers</strong>. Instead of installing PostgreSQL natively on Windows/macOS, we pull an official Postgres image and run it on an isolated virtual network port.</p>
+        <p>Docker packages software and all its filesystem dependencies into standardized units called <strong>containers</strong>. Instead of installing PostgreSQL directly on Windows/macOS, we download an official Postgres image and run it on its own separate network port.</p>
         <ul>
-            <li><strong>Windows/Mac:</strong> Download and install <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a>. Once installed, open the application and ensure the Docker Engine daemon shows as <strong>"Running"</strong> (usually a green whale icon in your system tray/menu bar).</li>
+            <li><strong>Windows/Mac:</strong> Download and install <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a>. Once installed, open the application and make sure Docker Engine shows as <strong>"Running"</strong> (usually a green whale icon in your system tray/menu bar).</li>
             <li><strong>Linux:</strong> Follow the <a href="https://docs.docker.com/engine/install/" target="_blank">official Docker Engine installation guide</a> and add your user to the <span class="inline-code">docker</span> group so you can run containers without <span class="inline-code">sudo</span>.</li>
         </ul>
     </div>
 
     <div class="step">
         <h3>Step 0.3: IDE and Terminal Setup</h3>
-        <p>You will run long-lived background processes (the database container and the Telegram bot poller) alongside interactive inspection commands. If you don't have a code editor, download <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code (VS Code)</a>. Open VS Code, go to <code>Terminal -> New Terminal</code>, and ensure you are comfortable opening split terminals to monitor bot logs while testing commands.</p>
+        <p>You will run ongoing background programs (the database container and the Telegram bot poller) along with quick test commands. If you don't have a code editor, download <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code (VS Code)</a>. Open VS Code, go to <code>Terminal -> New Terminal</code>, and ensure you are comfortable opening split terminals to monitor bot logs while testing commands.</p>
     </div>
 
     <div class="expected-output">
         <h4>✅ Expected Output for Module 00</h4>
-        <p>In your terminal, run the following two commands to verify both runtimes are accessible on your system PATH:</p>
+        <p>In your terminal, run the following two commands to check that both tools are available in your system PATH:</p>
         <pre><code>python --version
 docker --version</code></pre>
-        <p><strong>Success:</strong> You should see output like <code>Python 3.12.x</code> and <code>Docker version 27.x.x</code> without any "command not found" or daemon connection errors.</p>
+        <p><strong>Success:</strong> You should see output like <code>Python 3.12.x</code> and <code>Docker version 27.x.x</code> without any "command not found" or connection errors.</p>
     </div>
 
     <div class="transition">
-        <em>Transition: With the base engines installed, let's dive deep into the theoretical architecture and execution mechanics of what we are about to build.</em>
+        <em>Transition: With the base tools installed, let's look closely at how the system is designed and how it works.</em>
     </div>
 
-    <h2>Module 0: Theoretical Foundations of Agentic Systems</h2>
+    <h2>Module 0: Core Concepts of Agentic Systems</h2>
     <div class="theory-box">
-        <h3>0.1 From Passive Chatbots to Autonomous Agentic Systems</h3>
-        <p>A common misconception is that an "AI Agent" is simply a chatbot with a longer system prompt. In reality, traditional LLM integrations and agentic systems differ fundamentally in <strong>who controls the execution flow</strong>:</p>
+        <h3>0.1 From Simple Chatbots to Independent Agentic Systems</h3>
+        <p>A common myth is that an "AI Agent" is just a chatbot with a longer system prompt. In reality, standard LLM setups and agentic systems differ in one key way: <strong>who controls what happens next</strong>:</p>
         
         <table>
             <thead>
                 <tr>
-                    <th>Paradigm</th>
+                    <th>Approach</th>
                     <th>Control Flow</th>
                     <th>State & Memory</th>
                     <th>Failure Handling</th>
@@ -129,111 +1427,503 @@ docker --version</code></pre>
             <tbody>
                 <tr>
                     <td><strong>1. Standard LLM Wrapper</strong><br>(Single-Turn Completion)</td>
-                    <td>Linear: <code>Prompt &rarr; LLM &rarr; Response</code>. Zero branching or external actions.</td>
-                    <td>Stateless. Relies solely on static knowledge baked into model weights.</td>
-                    <td>Hallucinates when asked about private, real-time, or tabular data.</td>
+                    <td>Linear: <code>Prompt &rarr; LLM &rarr; Response</code>. No branching or outside actions.</td>
+                    <td>No memory. Only uses fixed knowledge built into the model.</td>
+                    <td>Makes up answers when asked about private, real-time, or table data.</td>
                 </tr>
                 <tr>
-                    <td><strong>2. Deterministic Chain / RAG</strong><br>(Fixed Pipeline)</td>
-                    <td>Hardcoded DAG (Directed Acyclic Graph): <code>Retrieve &rarr; Stuff Prompt &rarr; Generate</code>. Developer dictates every step.</td>
-                    <td>Read-only context injection per request; no iterative refinement.</td>
-                    <td>If initial retrieval misses the mark, the final answer fails silently.</td>
+                    <td><strong>2. Fixed Chain / RAG</strong><br>(Fixed Pipeline)</td>
+                    <td>Fixed DAG (Directed Acyclic Graph): <code>Retrieve &rarr; Add to Prompt &rarr; Generate</code>. The developer sets every step.</td>
+                    <td>Adds read-only context once per request; no repeat improvements.</td>
+                    <td>If the first search misses the right info, the final answer quietly fails.</td>
                 </tr>
                 <tr>
                     <td><strong>3. Stateful Agentic System</strong><br>(Cyclic Graph / ReAct)</td>
                     <td><strong>Dynamic & Cyclic:</strong> The LLM inspects state, chooses tools, observes outputs, and loops until done.</td>
-                    <td><strong>Persistent Checkpoints:</strong> Full conversation + tool trace saved per user thread in PostgreSQL.</td>
-                    <td><strong>Self-Correcting:</strong> Reads tool error messages, rewrites inputs, and retries autonomously.</td>
+                    <td><strong>Saved Checkpoints:</strong> Full chat history + tool steps saved per user thread in PostgreSQL.</td>
+                    <td><strong>Self-Correcting:</strong> Reads tool error messages, fixes its inputs, and tries again on its own.</td>
                 </tr>
             </tbody>
         </table>
 
-        <h3>0.2 Anatomy of the ReAct (Reason + Act) Paradigm</h3>
-        <p>Modern tool-using agents operate on the <strong>ReAct (Reason + Act)</strong> framework. Rather than forcing the LLM to guess an answer in a single forward pass, we place the LLM inside a feedback loop where it can interact with deterministic software tools (databases, calculators, APIs) and observe real outcomes:</p>
+        <h3>0.2 How the ReAct (Reason + Act) Loop Works</h3>
+        <p>Modern tool-using agents follow the <strong>ReAct (Reason + Act)</strong> pattern. Instead of forcing the LLM to guess an answer in one try, we put it inside a loop where it can use reliable software tools (databases, calculators, APIs) and see real results:</p>
         <ol>
-            <li><strong>State Ingestion (Context Assembly):</strong> The orchestrator loads the user's message alongside prior conversation turns and any previous tool outputs from the state store.</li>
-            <li><strong>Reasoning (Intent & Gap Analysis):</strong> The LLM evaluates whether it already possesses enough verified information to answer the user. If not, it determines <em>which</em> external tool can bridge the knowledge gap.</li>
-            <li><strong>Action Emission (Structured Tool Call):</strong> Instead of generating conversational prose, the LLM outputs a structured JSON payload specifying the target function name and arguments (e.g., <code>execute_sql(query="SELECT SUM(revenue) FROM sales...")</code>).</li>
-            <li><strong>Tool Execution & Observation:</strong> The Python runtime intercepts the tool call, executes the real code against external systems, and appends the raw output (or exception stack trace) back into the state as a <code>ToolMessage</code>.</li>
-            <li><strong>Iterative Evaluation & Termination:</strong> Control returns to the LLM. It inspects the new observation. If more data is needed—or if a query failed and needs fixing—it loops back to Step 3. Once satisfied, it synthesizes a natural-language response and exits the loop.</li>
+            <li><strong>Loading State (Gathering Context):</strong> The workflow manager loads the user's message along with past chat messages and any earlier tool results from storage.</li>
+            <li><strong>Reasoning (Checking What's Missing):</strong> The LLM checks whether it already has enough confirmed facts to answer the user. If not, it picks <em>which</em> outside tool can get the missing info.</li>
+            <li><strong>Taking Action (Structured Tool Call):</strong> Instead of writing a normal chat reply, the LLM outputs a structured JSON request naming the tool and its inputs (e.g., <code>sql(query="SELECT SUM(revenue) FROM sales...")</code>).</li>
+            <li><strong>Running the Tool &amp; Checking the Result:</strong> Python catches the tool call, runs the real code on outside systems, and adds the raw result (or error details) back into the state as a <code>ToolMessage</code>.</li>
+            <li><strong>Reviewing Results &amp; Finishing:</strong> Control goes back to the LLM. It checks the new result. If more data is needed, or if a query failed and needs fixing, it loops back to Step 3. Once it has enough info, it writes a clear reply in plain language and exits the loop.</li>
         </ol>
+        <div class="react-diagram">
+            <!-- Step 1: State Ingestion -->
+            <div class="react-banner ingest">
+                <div class="react-header">
+                    <div class="react-title">
+                        <span class="react-num">1</span>
+                        <span>Loading State (Gathering Context)</span>
+                    </div>
+                    <span class="react-tag">Workflow Manager + Storage</span>
+                </div>
+                <p class="react-desc">Loads the current user message along with past chat turns and earlier tool results before calling the model.</p>
+                <div class="react-chips">
+                    <span class="react-chip">User Message</span>
+                    <span class="react-chip">Past Messages</span>
+                    <span class="react-chip">Previous ToolMessages</span>
+                </div>
+            </div>
 
-        <h3>0.3 Core Architectural Pillars of Our Stack</h3>
+            <div class="react-conn">
+                <span class="sym">↓</span>
+                <span>Loaded AgentState enters loop</span>
+            </div>
+
+            <!-- Cyclic ReAct Loop (Steps 2 -> 3 -> 4 -> 5) -->
+            <div class="react-loop">
+                <div class="react-loop-title">Cyclic ReAct Feedback Loop (Reason + Act)</div>
+
+                <div class="react-grid">
+                    <!-- Step 2: Reasoning -->
+                    <div class="react-card reason area-s2">
+                        <div class="react-header">
+                            <div class="react-title">
+                                <span class="react-num">2</span>
+                                <span>Reasoning</span>
+                            </div>
+                            <span class="react-tag">LLM Node</span>
+                        </div>
+                        <p class="react-desc"><strong>Checking What's Missing:</strong> Checks if confirmed info is enough to answer, or picks which outside tool can get the missing info.</p>
+                        <div class="react-chips">
+                            <span class="react-chip">Enough info? &rarr; Exit</span>
+                            <span class="react-chip">Gap found? &rarr; Pick Tool</span>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 2 -> 3 -->
+                    <div class="react-conn area-a23">
+                        <span class="sym sym-desktop">→</span>
+                        <span class="sym sym-mobile">↓</span>
+                        <span>Needs External Data</span>
+                    </div>
+
+                    <!-- Step 3: Action Emission -->
+                    <div class="react-card action area-s3">
+                        <div class="react-header">
+                            <div class="react-title">
+                                <span class="react-num">3</span>
+                                <span>Taking Action</span>
+                            </div>
+                            <span class="react-tag">Structured Tool Call</span>
+                        </div>
+                        <p class="react-desc">Sends a structured JSON tool call instead of a normal text reply.</p>
+                        <div class="react-chips">
+                            <span class="react-chip">sql(query="SELECT SUM(revenue) FROM sales...")</span>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 3 -> 4 -->
+                    <div class="react-conn area-a34">
+                        <span class="sym">↓</span>
+                        <span>Caught by Python Runtime</span>
+                    </div>
+
+                    <!-- Step 4: Tool Execution & Observation -->
+                    <div class="react-card observe area-s4">
+                        <div class="react-header">
+                            <div class="react-title">
+                                <span class="react-num">4</span>
+                                <span>Running the Tool &amp; Reading Results</span>
+                            </div>
+                            <span class="react-tag">Tools Node</span>
+                        </div>
+                        <p class="react-desc">Runs predictable code on outside systems (DB/APIs) and adds the raw result or error details to state.</p>
+                        <div class="react-chips">
+                            <span class="react-chip">PostgreSQL / API</span>
+                            <span class="react-chip">ToolMessage (Result or Error)</span>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 4 -> 5 -->
+                    <div class="react-conn area-a45">
+                        <span class="sym sym-desktop">←</span>
+                        <span class="sym sym-mobile">↓</span>
+                        <span>Adds Result</span>
+                    </div>
+
+                    <!-- Step 5: Iterative Evaluation -->
+                    <div class="react-card evaluate area-s5">
+                        <div class="react-header">
+                            <div class="react-title">
+                                <span class="react-num">5</span>
+                                <span>Review &amp; Decide</span>
+                            </div>
+                            <span class="react-tag">LLM Inspection</span>
+                        </div>
+                        <p class="react-desc">Checks the new <code>ToolMessage</code>. If data is missing or a query had an error, it tries again; otherwise, it stops.</p>
+                        <div class="react-chips">
+                            <span class="react-chip">Self-Correct on Error</span>
+                            <span class="react-chip">Ready &rarr; Write Reply</span>
+                        </div>
+                    </div>
+
+                    <!-- Arrow 5 -> 2/3 (Feedback Loop) -->
+                    <div class="react-conn retry area-a52">
+                        <span class="sym sym-desktop">↑</span>
+                        <span class="sym sym-mobile">↻</span>
+                        <span>More data / Fix query (Loop to Step 3)</span>
+                    </div>
+
+                    <!-- Center Cycle Badge -->
+                    <div class="react-center area-center">
+                        <span class="loop-icon">↻</span>
+                        <span>ReAct<br>Cycle</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="react-conn">
+                <span class="sym">↓</span>
+                <span>Done &rarr; Exit Loop</span>
+            </div>
+
+            <!-- Termination Output -->
+            <div class="react-banner terminate">
+                <div class="react-header">
+                    <div class="react-title">
+                        <span class="react-num">✓</span>
+                        <span>Finish: Plain-Language Reply</span>
+                    </div>
+                    <span class="react-tag">Final AIMessage</span>
+                </div>
+                <p class="react-desc">Sends the checked, easy-to-read answer to the user and saves the updated state checkpoint.</p>
+            </div>
+        </div>
+
+        <h3>0.3 Core Building Blocks of Our Stack</h3>
         <div class="pillar-grid">
             <div class="pillar-card">
                 <h4>1. Cyclic State Graph (LangGraph)</h4>
-                <p>Standard DAG tools (like Airflow) forbid cycles. Agents <em>require</em> cycles because you cannot know in advance whether a task takes 1 tool call or 5 self-correction steps. LangGraph models the agent as a state machine of <strong>Nodes</strong> (functions) and <strong>Conditional Edges</strong> (routing decisions).</p>
+                <p>Standard DAG tools (like Airflow) do not allow loops. Agents <em>need</em> loops because you cannot know ahead of time whether a task takes 1 tool call or 5 tries to fix an error. LangGraph builds the agent as a state machine made of <strong>Nodes</strong> (functions) and <strong>Conditional Edges</strong> (routing choices).</p>
             </div>
             <div class="pillar-card">
-                <h4>2. Checkpointed Persistence (Postgres)</h4>
-                <p>LLMs are stateless mathematical functions: every API call starts from zero. LangGraph's <strong>Checkpointer</strong> serializes the entire graph state after <em>every single node execution</em> into PostgreSQL, keyed by a unique <span class="inline-code">thread_id</span>. This provides crash recovery and isolated multi-user memory.</p>
+                <h4>2. Saved Memory Checkpoints (Postgres)</h4>
+                <p>LLMs do not remember past calls on their own: every API call starts fresh. LangGraph's <strong>Checkpointer</strong> saves the full graph state after <em>every single node runs</em> into PostgreSQL, linked to a unique <span class="inline-code">thread_id</span>. This gives you crash recovery and separate memory for each user.</p>
             </div>
             <div class="pillar-card">
                 <h4>3. Async Event Gateway (Telegram)</h4>
-                <p>Real-world agents live inside messaging interfaces, not terminals. Using an asynchronous bot gateway allows our server to handle multiple users concurrently without blocking while waiting 1–3 seconds for LLM inference or SQL queries to complete.</p>
+                <p>Real-world agents live inside messaging interfaces, not terminals. Using an async bot gateway lets our server handle many users at the same time without stalling while waiting 1 to 3 seconds for LLM replies or SQL queries to finish.</p>
             </div>
         </div>
 
         <h3>0.4 System Architecture Diagram</h3>
-        <p>The diagram below illustrates how data flows across the four layers of our system—from user interaction on mobile/desktop down to durable disk persistence in PostgreSQL:</p>
+        <p>The diagram below shows how data moves across the four layers of our system, from user messages on mobile/desktop down to lasting storage in PostgreSQL:</p>
         
-        <div class="diagram-container">
-            <div class="flow-row">
-                <div class="node ui">User (Telegram App)</div>
-                <div class="arrow">↔</div>
-                <div class="node ui">Telegram Poller / Webhook</div>
-            </div>
-            
-            <div class="arrow-vert">↕</div>
-            <div class="label">Passes Update (Text + User ID)</div>
-            <div class="arrow-vert">↕</div>
-            
-            <div class="graph-box">
-                <div class="col">
-                    <div class="label">State Graph</div>
-                    <div class="node brain">LangGraph Orchestrator</div>
+        <div class="arch-diagram">
+            <!-- LAYER 1: Client & Async Event Gateway -->
+            <div class="arch-layer layer-gateway">
+                <div class="arch-layer-label">
+                    <span>Layer 1: Client &amp; Async Event Gateway</span>
+                    <span class="arch-badge">Input / Output</span>
                 </div>
-                <div class="arrow">↔</div>
-                <div class="col">
-                    <div class="node llm">LLM (Reasoning Node)</div>
-                    <div class="arrow-vert">↕</div>
-                    <div class="node tool">Tools (Action Node)</div>
+                <div class="arch-row">
+                    <div class="arch-card ui">
+                        <div class="arch-card-head">
+                            <span class="arch-card-title">User (Telegram App)</span>
+                            <span class="arch-badge" style="color:#0366d6;">Mobile / Desktop</span>
+                        </div>
+                        <p class="arch-card-desc">Sends plain-English questions and gets back multi-turn data answers.</p>
+                        <div class="arch-chips">
+                            <span class="arch-chip">Chat Message</span>
+                            <span class="arch-chip">user_id</span>
+                        </div>
+                    </div>
+
+                    <div class="arch-conn">
+                        <span class="sym arch-sym-desktop">↔</span>
+                        <span class="sym arch-sym-mobile">↕</span>
+                        <span>HTTPS / Bot API<br>Async Polling</span>
+                    </div>
+
+                    <div class="arch-card ui">
+                        <div class="arch-card-head">
+                            <span class="arch-card-title">Telegram Bot Gateway</span>
+                            <span class="arch-badge" style="color:#0366d6;">bot.py</span>
+                        </div>
+                        <p class="arch-card-desc">Non-blocking handler links each sender's ID to its own separate chat thread.</p>
+                        <div class="arch-chips">
+                            <span class="arch-chip">python-telegram-bot</span>
+                            <span class="arch-chip">run_polling()</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            
-            <div class="arrow-vert">↕</div>
-            <div class="label">Reads/Writes State Checkpoints (Thread = User ID)</div>
-            <div class="arrow-vert">↕</div>
-            
-            <div class="node db">PostgreSQL (Memory Persistence)</div>
+
+            <!-- Connector: Layer 1 <-> Layers 2 & 3 -->
+            <div class="arch-conn pill">
+                <span class="sym">↕</span>
+                <span><code>app.invoke(text, config={"thread_id": user_id})</code> &nbsp;|&nbsp; Returns Final <code>AIMessage</code></span>
+            </div>
+
+            <!-- LAYERS 2 & 3: Orchestration + Reasoning/Execution Nodes -->
+            <div class="arch-layer layer-runtime">
+                <div class="arch-layer-label">
+                    <span>Layers 2 &amp; 3: Stateful Agent Runtime (Python venv)</span>
+                    <span class="arch-badge">agent.py</span>
+                </div>
+
+                <div class="arch-split">
+                    <!-- LAYER 2: Orchestration -->
+                    <div class="arch-card orch">
+                        <div class="arch-card-head">
+                            <span class="arch-card-title">Layer 2: LangGraph Workflow Manager</span>
+                            <span class="arch-badge" style="color:#1b7c83;">State Machine</span>
+                        </div>
+                        <p class="arch-card-desc">Manages the repeating loop, adds messages using the <code>add_messages</code> helper, and decides what runs next after each step.</p>
+                        <div class="arch-chips">
+                            <span class="arch-chip">StateGraph</span>
+                            <span class="arch-chip">AgentState</span>
+                            <span class="arch-chip">Conditional Edge</span>
+                            <span class="arch-chip">continue &rarr; tools</span>
+                            <span class="arch-chip">end &rarr; END</span>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Control Arrow -->
+                    <div class="arch-conn">
+                        <span class="sym arch-sym-desktop">↔</span>
+                        <span class="sym arch-sym-mobile">↕</span>
+                        <span>Sends<br>State &amp; Routes</span>
+                    </div>
+
+                    <!-- LAYER 3: ReAct Execution Nodes -->
+                    <div class="arch-sub-group">
+                        <div class="arch-sub-label">Layer 3: ReAct Execution Nodes (Cyclic)</div>
+
+                        <div class="arch-card llm">
+                            <div class="arch-card-head">
+                                <span class="arch-card-title">LLM (Reasoning Node)</span>
+                                <span class="arch-badge" style="color:#5a32a3;">Cloud API</span>
+                            </div>
+                            <p class="arch-card-desc">Checks state and returns either a structured <code>tool_call</code> or a final plain-text reply.</p>
+                            <div class="arch-chips">
+                                <span class="arch-chip">ChatGroq</span>
+                                <span class="arch-chip">openai/gpt-oss-120b</span>
+                            </div>
+                        </div>
+
+                        <div class="arch-conn loop-edge">
+                            <span class="sym">↕</span>
+                            <span><code>tool_call</code> (SQL) &nbsp;/&nbsp; <code>ToolMessage</code> (Result or Error)</span>
+                        </div>
+
+                        <div class="arch-card tool">
+                            <div class="arch-card-head">
+                                <span class="arch-card-title">Tools (Action Node)</span>
+                                <span class="arch-badge" style="color:#b31d28;">Local Runtime</span>
+                            </div>
+                            <p class="arch-card-desc">Runs Python tools and catches errors so the agent can fix mistakes on its own.</p>
+                            <div class="arch-chips">
+                                <span class="arch-chip">@tool sql</span>
+                                <span class="arch-chip">@tool chart</span>
+                                <span class="arch-chip">pandas / Markdown</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual Connectors: Layer 2 -> Checkpoints & Layer 3 -> Domain Data -->
+            <div class="arch-dual-conn">
+                <div class="arch-conn pill">
+                    <span class="sym">↕</span>
+                    <span>Reads/Writes Checkpoints<br><code>thread_id = user_id</code></span>
+                </div>
+                <div class="arch-spacer">&bull;</div>
+                <div class="arch-conn pill">
+                    <span class="sym">↕</span>
+                    <span>Runs Data SQL Queries<br><code>SELECT ... FROM sales</code></span>
+                </div>
+            </div>
+
+            <!-- LAYER 4: Durable Persistence -->
+            <div class="arch-layer layer-db">
+                <div class="arch-layer-label">
+                    <span>Layer 4: Lasting Storage &amp; Data Layer (Docker: postgres:15)</span>
+                    <span class="arch-badge">localhost:5432</span>
+                </div>
+
+                <div class="arch-db-grid">
+                    <div class="arch-card db-sub">
+                        <div class="arch-card-head">
+                            <span class="arch-card-title">Memory Checkpoints</span>
+                            <span class="arch-badge" style="color:#1a7f37;">PostgresSaver</span>
+                        </div>
+                        <p class="arch-card-desc">Saves the full graph state after each step through a <code>psycopg</code> connection pool for crash recovery and separate user chats.</p>
+                        <div class="arch-chips">
+                            <span class="arch-chip">checkpoints</span>
+                            <span class="arch-chip">checkpoint_blobs</span>
+                            <span class="arch-chip">checkpoint_writes</span>
+                            <span class="arch-chip">checkpoint_migrations</span>
+                        </div>
+                    </div>
+
+                    <div class="arch-spacer">Same DB<br>Instance</div>
+
+                    <div class="arch-card db-sub">
+                        <div class="arch-card-head">
+                            <span class="arch-card-title">Analytical Domain Data</span>
+                            <span class="arch-badge" style="color:#1a7f37;">SQLAlchemy</span>
+                        </div>
+                        <p class="arch-card-desc">Structured database tables queried live by the agent's SQL tool during data analysis.</p>
+                        <div class="arch-chips">
+                            <span class="arch-chip">sales</span>
+                            <span class="arch-chip">product</span>
+                            <span class="arch-chip">revenue</span>
+                            <span class="arch-chip">sales_rep</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
         <h3>0.5 End-to-End Request Lifecycle (Tracing a Single Message)</h3>
-        <p>To solidify how these components collaborate, trace what happens the exact millisecond a user sends <em>"What was Alice's total revenue?"</em> on Telegram:</p>
+        <p>To make it clear how these parts work together, follow what happens the moment a user sends <em>"What was Alice's total revenue?"</em> on Telegram:</p>
         <ol>
-            <li><strong>Ingress & Identity Extraction:</strong> The Telegram Poller receives an HTTP JSON update containing the message text and the sender's unique numeric <span class="inline-code">user_id</span> (e.g., <code>987654321</code>).</li>
-            <li><strong>State Hydration:</strong> Python invokes <code>app.invoke(..., config={"configurable": {"thread_id": "987654321"}})</code>. LangGraph queries PostgreSQL for the latest checkpoint matching thread <code>987654321</code>, restoring full historical context before appending the new user message.</li>
-            <li><strong>Reasoning Step (Node 1 &rarr; LLM):</strong> The LangGraph Orchestrator sends the updated message list plus tool schemas to the LLM. Recognizing it cannot see the database directly, the LLM returns an <code>AIMessage</code> containing a <code>tool_call</code> for <code>execute_sql</code>.</li>
-            <li><strong>Conditional Routing & Execution (Node 2 &rarr; Tools):</strong> LangGraph's conditional edge detects the pending <code>tool_call</code> and routes execution to the <strong>Tools Node</strong>. Python runs the SQL query against Postgres, gets <code>250.75</code>, saves a checkpoint, and routes <em>back</em> to the LLM.</li>
-            <li><strong>Final Synthesis & Checkpoint Commit:</strong> The LLM reads the <code>ToolMessage</code> (<code>250.75</code>), determines no further tools are needed, and emits a final plain-text <code>AIMessage</code>. LangGraph commits the final state checkpoint to PostgreSQL and returns control to Telegram.</li>
-            <li><strong>Egress Delivery:</strong> The Telegram handler extracts the final string and delivers it back to the user's chat screen.</li>
+            <li><strong>Receiving the Message &amp; User ID:</strong> The Telegram Poller gets an HTTP JSON update with the message text and the sender's unique numeric <span class="inline-code">user_id</span> (e.g., <code>987654321</code>).</li>
+            <li><strong>Loading Saved State:</strong> Python calls <code>app.invoke(..., config={"configurable": {"thread_id": "987654321"}})</code>. LangGraph checks PostgreSQL for the latest checkpoint matching thread <code>987654321</code>, restoring past chat history before adding the new user message.</li>
+            <li><strong>Reasoning Step (Node 1 &rarr; LLM):</strong> The LangGraph Workflow Manager sends the updated message list and tool details to the LLM. Seeing that it cannot view the database directly, the LLM returns an <code>AIMessage</code> with a <code>tool_call</code> for <code>sql</code>.</li>
+            <li><strong>Routing &amp; Running Tools (Node 2 &rarr; Tools):</strong> LangGraph's conditional edge spots the waiting <code>tool_call</code> and sends control to the <strong>Tools Node</strong>. Python runs the SQL query on Postgres, gets <code>250.75</code>, saves a checkpoint, and sends control <em>back</em> to the LLM.</li>
+            <li><strong>Final Answer &amp; Saving State:</strong> The LLM reads the <code>ToolMessage</code> (<code>250.75</code>), decides no more tools are needed, and sends a final plain-text <code>AIMessage</code>. LangGraph saves the final state checkpoint to PostgreSQL and returns control to Telegram.</li>
+            <li><strong>Sending the Reply:</strong> The Telegram handler grabs the final text and sends it back to the user's chat screen.</li>
         </ol>
+        <div class="trace-diagram">
+            <div class="trace-title-bar">
+                <span>Request Trace: Single Message Lifecycle</span>
+                <div class="trace-legend">
+                    <span class="trace-dot tg">Telegram</span>
+                    <span class="trace-dot db">PostgreSQL</span>
+                    <span class="trace-dot llm">LLM</span>
+                    <span class="trace-dot tool">Tools</span>
+                    <span class="trace-dot orch">LangGraph</span>
+                </div>
+            </div>
+
+            <!-- Incoming Message Trigger -->
+            <div class="trace-banner start">
+                <span class="trace-banner-label">User Sends Message on Telegram</span>
+                <span class="trace-bubble">&ldquo;What was Alice's total revenue?&rdquo;</span>
+            </div>
+
+            <!-- 6-Step Vertical Lifecycle Timeline -->
+            <div class="trace-timeline">
+                <!-- Step 1 -->
+                <div class="trace-step c-tg">
+                    <span class="trace-num">1</span>
+                    <div class="trace-head">
+                        <span class="trace-step-title">Receiving the Message &amp; User ID</span>
+                        <span class="trace-route">User <span class="arr">&rarr;</span> Telegram Poller</span>
+                    </div>
+                    <p class="trace-desc">Telegram Poller receives an HTTP JSON update containing the chat text and the sender's unique numeric ID.</p>
+                    <div class="trace-chips">
+                        <span class="trace-chip">HTTP JSON Update</span>
+                        <span class="trace-chip">user_id: 987654321</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="trace-step c-db">
+                    <span class="trace-num">2</span>
+                    <div class="trace-head">
+                        <span class="trace-step-title">Loading Saved State</span>
+                        <span class="trace-route">bot.py <span class="arr">&rarr;</span> LangGraph <span class="arr">&harr;</span> PostgreSQL</span>
+                    </div>
+                    <p class="trace-desc">Python calls the graph with the user's thread ID. LangGraph loads the latest checkpoint from PostgreSQL to restore past chat history, then adds the new message.</p>
+                    <div class="trace-chips">
+                        <span class="trace-chip">app.invoke(..., thread_id="987654321")</span>
+                        <span class="trace-chip">Restore Checkpoint</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="trace-step c-llm">
+                    <span class="trace-num">3</span>
+                    <div class="trace-head">
+                        <span class="trace-step-title">Reasoning Step (Node 1 &rarr; LLM)</span>
+                        <span class="trace-route">LangGraph <span class="arr">&harr;</span> LLM</span>
+                    </div>
+                    <p class="trace-desc">Workflow Manager sends the updated messages and tool details to the LLM. Since it cannot view the database directly, it asks to run the SQL tool.</p>
+                    <div class="trace-chips">
+                        <span class="trace-chip">AIMessage</span>
+                        <span class="trace-chip">tool_call: sql(...)</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="trace-step c-tool">
+                    <span class="trace-num">4</span>
+                    <div class="trace-head">
+                        <span class="trace-step-title">Routing &amp; Running Tools (Node 2 &rarr; Tools)</span>
+                        <span class="trace-route">Conditional Edge <span class="arr">&rarr;</span> Tools Node <span class="arr">&harr;</span> PostgreSQL</span>
+                    </div>
+                    <p class="trace-desc">Conditional edge spots the waiting tool call and routes to the Tools Node. Python runs the SQL query on Postgres, gets the total, and saves a checkpoint.</p>
+                    <div class="trace-chips">
+                        <span class="trace-chip">SQL Result: 250.75</span>
+                        <span class="trace-chip">ToolMessage</span>
+                        <span class="trace-chip">Checkpoint Saved</span>
+                    </div>
+                    <div class="trace-loop-note">&#8635; Control routes back to LLM with the new ToolMessage</div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="trace-step c-orch">
+                    <span class="trace-num">5</span>
+                    <div class="trace-head">
+                        <span class="trace-step-title">Final Answer &amp; Saving State</span>
+                        <span class="trace-route">LLM <span class="arr">&rarr;</span> LangGraph <span class="arr">&rarr;</span> PostgreSQL</span>
+                    </div>
+                    <p class="trace-desc">LLM reads <code>250.75</code>, decides no more tools are needed, and returns a final plain-text reply. LangGraph saves the final state checkpoint and returns control to Telegram.</p>
+                    <div class="trace-chips">
+                        <span class="trace-chip">Final AIMessage</span>
+                        <span class="trace-chip">Final Checkpoint Committed</span>
+                    </div>
+                </div>
+
+                <!-- Step 6 -->
+                <div class="trace-step c-tg">
+                    <span class="trace-num">6</span>
+                    <div class="trace-head">
+                        <span class="trace-step-title">Sending the Reply</span>
+                        <span class="trace-route">Telegram Handler <span class="arr">&rarr;</span> User</span>
+                    </div>
+                    <p class="trace-desc">The Telegram handler pulls the final text string from the graph output and sends it back to the user's chat screen.</p>
+                    <div class="trace-chips">
+                        <span class="trace-chip">reply_text(final_message)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final User Reply Banner -->
+            <div class="trace-banner finish">
+                <span class="trace-banner-label">&#10003; Reply Delivered on Telegram</span>
+                <span class="trace-bubble">&ldquo;Alice's total revenue was $250.75.&rdquo;</span>
+            </div>
+        </div>
     </div>
 
     <div class="transition">
-        <em>Transition: Now that we understand the theoretical loop and data flow, we need to lay down the infrastructure. For our agent to possess true long-term memory across sessions, we first need a robust database to act as its hippocampus. Let's set up the environment.</em>
+        <em>Transition: Now that we understand the loop and data flow, let's set up the base tools. For our agent to keep real long-term memory across chats, we first need a reliable database to act as its memory store. Let's set up the environment.</em>
     </div>
 
     <h2>Module 1: Environment & Database Setup</h2>
     <div class="theory-box">
-        <h3>Theory: Local State Persistence with Postgres</h3>
-        <p>Memory in LangGraph requires a persistent store to save the serialized state of the graph at every step (called <strong>Supersteps</strong>). While an in-memory dictionary (<span class="inline-code">MemorySaver</span>) wipes everything the moment your script restarts, and SQLite suffers from file-locking errors under concurrent async writes, <strong>PostgreSQL</strong> provides ACID-compliant, row-level concurrency out of the box.</p>
-        <p>By running PostgreSQL inside Docker, we get a production-grade relational database engine running locally on port <span class="inline-code">5432</span> that we can inspect, reset, or migrate cleanly.</p>
+        <h3>Theory: Saving State Locally with Postgres</h3>
+        <p>Memory in LangGraph needs lasting storage to save the graph's state at every step (called <strong>Supersteps</strong>). An in-memory dictionary (<span class="inline-code">MemorySaver</span>) erases everything as soon as your script restarts, and SQLite runs into file-locking errors when handling multiple async writes at once. <strong>PostgreSQL</strong> handles multiple simultaneous writes safely right out of the box.</p>
+        <p>By running PostgreSQL inside Docker, we get a production-ready database running locally on port <span class="inline-code">5432</span> that we can inspect, reset, or update cleanly.</p>
     </div>
     
     <div class="step">
-        <h3>Step 1.1: Spin up PostgreSQL via Docker</h3>
-        <p>Ensure Docker Desktop is running, then execute this in your terminal to create and start a database container:</p>
+        <h3>Step 1.1: Start PostgreSQL with Docker</h3>
+        <p>Ensure Docker Desktop is running, then run this in your terminal to create and start a database container:</p>
         <pre><code>docker run --name agent-postgres \
   -e POSTGRES_USER=agent_user \
   -e POSTGRES_PASSWORD=agent_pass \
@@ -243,40 +1933,41 @@ docker --version</code></pre>
         <div class="breakdown-box">
             <h4>What Each Docker Flag Does</h4>
             <ul>
-                <li><code>--name agent-postgres</code>: Assigns a human-readable identifier so you can easily stop/start the container later (e.g., <code>docker stop agent-postgres</code>).</li>
-                <li><code>-e POSTGRES_USER / PASSWORD / DB</code>: Injects environment variables into the container at boot time to automatically create our database user, password, and default schema.</li>
+                <li><code>--name agent-postgres</code>: Gives it an easy-to-read name so you can easily stop or start the container later (e.g., <code>docker stop agent-postgres</code>).</li>
+                <li><code>-e POSTGRES_USER / PASSWORD / DB</code>: Passes settings into the container when it starts to automatically create our database user, password, and default database.</li>
                 <li><code>-p 5432:5432</code>: Maps port <code>5432</code> on your host laptop (left) to port <code>5432</code> inside the isolated container (right).</li>
-                <li><code>-d postgres:15</code>: Runs the official PostgreSQL 15 image in <strong>detached mode</strong> (in the background) so your terminal remains free.</li>
+                <li><code>-d postgres:15</code>: Runs the official PostgreSQL 15 image in <strong>detached mode</strong> (in the background) so your terminal stays free.</li>
             </ul>
         </div>
     </div>
 
     <div class="step">
-        <h3>Step 1.2: Bootstrap the Python Project</h3>
-        <p>Create a dedicated project directory, initialize an isolated virtual environment, and install the required asynchronous dependencies:</p>
+        <h3>Step 1.2: Set Up the Python Project</h3>
+        <p>Create a new project folder, set up a separate virtual environment, and install the needed packages:</p>
         <pre><code>python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
-pip install langgraph langchain-groq langchain-openai python-telegram-bot psycopg psycopg-pool pandas sqlalchemy python-dotenv</code></pre>
+pip install langchain langgraph langchain-groq langchain-openai python-telegram-bot psycopg psycopg-pool pandas sqlalchemy tabulate python-dotenv</code></pre>
         <div class="breakdown-box">
             <h4>Key Libraries Installed</h4>
             <ul>
-                <li><code>langgraph</code>: Core state-machine orchestration engine for building cyclic agent workflows.</li>
-                <li><code>langchain-groq</code> / <code>langchain-openai</code>: Standardized LLM provider clients supporting structured tool calling.</li>
+                <li><code>langchain</code>: Provides <code>create_agent</code> for building ReAct tool-calling agents.</li>
+                <li><code>langgraph</code>: Core workflow engine for building looping agent steps.</li>
+                <li><code>langchain-groq</code> / <code>langchain-openai</code>: Standard LLM clients that support structured tool calls.</li>
                 <li><code>python-telegram-bot</code>: Asynchronous Python wrapper around the Telegram Bot API.</li>
                 <li><code>psycopg</code> &amp; <code>psycopg-pool</code>: Modern PostgreSQL driver (v3) and connection pooler required by LangGraph's <code>PostgresSaver</code>.</li>
-                <li><code>pandas</code> &amp; <code>sqlalchemy</code>: Data manipulation and SQL engine abstraction used in Module 4 to seed and query tabular data.</li>
+                <li><code>pandas</code>, <code>sqlalchemy</code> &amp; <code>tabulate</code>: Tools for working with tables, running SQL queries, and formatting Markdown tables in Module 4.</li>
             </ul>
         </div>
     </div>
 
     <div class="step">
-        <h3>Step 1.3: Provision API Keys</h3>
-        <p>Before coding, you need authentication tokens for both Telegram (chat ingress/egress) and your LLM provider (reasoning engine).</p>
+        <h3>Step 1.3: Get Your API Keys</h3>
+        <p>Before coding, you need API keys for both Telegram (receiving and sending messages) and your LLM provider (the AI model).</p>
         <ol>
             <li><strong>Telegram:</strong> Open the Telegram app, search for <code>@BotFather</code> (look for the verified blue checkmark). Send <code>/newbot</code>, follow the naming prompts, and copy the <strong>HTTP API Token</strong>.</li>
-            <li><strong>LLM (Groq):</strong> Go to <a href="https://console.groq.com/keys" target="_blank">console.groq.com</a>, create a free account, and generate an API key for ultra-fast Llama-3 inference.</li>
+            <li><strong>LLM (Groq):</strong> Go to <a href="https://console.groq.com/keys" target="_blank">console.groq.com</a>, create a free account, and create an API key for very fast openai/gpt-oss-120b replies.</li>
         </ol>
-        <p>Store these credentials in a <span class="inline-code">.env</span> file in your project root so sensitive secrets are never hardcoded into source files:</p>
+        <p>Save these keys in a <span class="inline-code">.env</span> file in your project folder so private secrets are never written directly into your code:</p>
         <pre><code>TELEGRAM_BOT_TOKEN="your_telegram_token"
 GROQ_API_KEY="your_groq_key"
 DB_URI="postgresql://agent_user:agent_pass@localhost:5432/agent_db"</code></pre>
@@ -285,29 +1976,190 @@ DB_URI="postgresql://agent_user:agent_pass@localhost:5432/agent_db"</code></pre>
     <div class="expected-output">
         <h4>✅ Expected Output for Module 1</h4>
         <p>Run <code>docker ps</code> in your terminal. You should see <code>agent-postgres</code> running with status <code>Up</code> on port <code>0.0.0.0:5432->5432/tcp</code>.</p>
-        <p>Run <code>python -c "import langgraph, psycopg; print('Ready!')"</code>. It should print <code>Ready!</code> without any <span class="inline-code">ModuleNotFoundError</span> exceptions.</p>
+        <p>Run <code>python -c "import langgraph, psycopg; print('Ready!')"</code>. It should print <code>Ready!</code> without any <span class="inline-code">ModuleNotFoundError</span> errors.</p>
     </div>
 
     <div class="transition">
-        <em>Transition: Our database is humming, and our environment is loaded. It's time to build the "brain." We'll now define the ReAct loop and wire it to our freshly created database.</em>
+        <em>Transition: Our database is running, and our setup is ready. Now it's time to build the "brain." We'll define the ReAct loop and connect it to our new database.</em>
     </div>
 
     <h2>Module 2: Defining the ReAct Graph</h2>
     <div class="theory-box">
         <h3>Theory: Graph-Based Control Flow & State Reducers</h3>
-        <p>In standard scripts, functions run sequentially from top to bottom. In LangGraph, we model our agent as a <strong>state machine</strong> governed by three core primitives:</p>
+        <p>In standard scripts, functions run sequentially from top to bottom. In LangGraph, we build our agent as a <strong>state machine</strong> made of three main parts:</p>
         <ul>
-            <li><strong>State (<span class="inline-code">AgentState</span>):</strong> A shared typed dictionary passed to every node. By annotating <span class="inline-code">messages</span> with the <span class="inline-code">add_messages</span> reducer, whenever a node returns <code>{"messages": [new_msg]}</code>, LangGraph <em>appends</em> it to the conversation history rather than overwriting prior messages.</li>
+            <li><strong>State (<span class="inline-code">AgentState</span>):</strong> A shared dictionary passed to every node. By marking <span class="inline-code">messages</span> with the <span class="inline-code">add_messages</span> helper, whenever a node returns <code>{"messages": [new_msg]}</code>, LangGraph <em>adds</em> it to the chat history instead of replacing older messages.</li>
             <li><strong>Nodes (<span class="inline-code">agent</span>, <span class="inline-code">tools</span>):</strong> Standard Python functions that read the current state, perform work (calling an LLM or running a tool), and return a partial state update.</li>
-            <li><strong>Conditional Edges:</strong> Decision functions that inspect the state after a node finishes and dynamically route execution—either looping into the <span class="inline-code">tools</span> node if tool calls are requested, or terminating at <span class="inline-code">END</span>.</li>
+            <li><strong>Conditional Edges:</strong> Decision functions that check the state after a node finishes and choose where to go next, either looping to the <span class="inline-code">tools</span> node if tool calls are needed, or stopping at <span class="inline-code">END</span>.</li>
         </ul>
+        <div class="lg-diagram">
+            <!-- PART 1: Shared State & add_messages Reducer -->
+            <div class="lg-panel state-panel">
+                <div class="lg-panel-head">
+                    <div class="lg-panel-title">
+                        <span class="lg-num blue">1</span>
+                        <span>Shared State (<code>AgentState</code>) &amp; State Reducer</span>
+                    </div>
+                    <span class="lg-badge" style="color:#0366d6;">Annotated[list, add_messages]</span>
+                </div>
+
+                <div class="lg-reducer-flow">
+                    <div class="lg-mem-box">
+                        <span class="lg-mem-label">Existing Chat History</span>
+                        <div class="lg-chips">
+                            <span class="lg-chip">UserMsg</span>
+                            <span class="lg-chip">AIMsg</span>
+                        </div>
+                    </div>
+
+                    <div class="lg-op">
+                        <span class="sym">+</span>
+                    </div>
+
+                    <div class="lg-mem-box">
+                        <span class="lg-mem-label">Partial Update from Node</span>
+                        <div class="lg-chips">
+                            <span class="lg-chip new-msg">{"messages": [new_msg]}</span>
+                        </div>
+                    </div>
+
+                    <div class="lg-op">
+                        <span class="lg-op-pill">add_messages</span>
+                        <span class="sym lg-sym-desktop">&rarr;</span>
+                        <span class="sym lg-sym-mobile">&darr;</span>
+                    </div>
+
+                    <div class="lg-mem-box result">
+                        <span class="lg-mem-label">Updated AgentState (Appended)</span>
+                        <div class="lg-chips">
+                            <span class="lg-chip">UserMsg</span>
+                            <span class="lg-chip">AIMsg</span>
+                            <span class="lg-chip new-msg">new_msg</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="lg-note">Instead of overwriting older messages, <code>add_messages</code> appends each node's return value to the shared list.</p>
+            </div>
+
+            <!-- State Read/Write Bus -->
+            <div class="lg-bus">
+                <span>&updownarrow;</span>
+                <span>Every node reads <code>AgentState</code> and returns partial updates back into the reducer</span>
+            </div>
+
+            <!-- PARTS 2 & 3: Nodes & Conditional Edges -->
+            <div class="lg-panel machine-panel">
+                <div class="lg-panel-head">
+                    <div class="lg-panel-title">
+                        <span class="lg-num purple">2</span>
+                        <span>Nodes &amp;</span>
+                        <span class="lg-num amber">3</span>
+                        <span>Conditional Edges (StateGraph Control Flow)</span>
+                    </div>
+                    <span class="lg-badge" style="color:#586069;">Cyclic State Machine</span>
+                </div>
+
+                <div class="lg-flow">
+                    <span class="lg-start-pill">__start__</span>
+                    <div class="lg-arrow">
+                        <span class="sym">&darr;</span>
+                        <span><code>set_entry_point("agent")</code></span>
+                    </div>
+
+                    <!-- Node: agent -->
+                    <div class="lg-node agent">
+                        <div class="lg-node-head">
+                            <div class="lg-node-title">
+                                <span class="lg-num purple">2</span>
+                                <span>Node: <code>agent</code> (<code>call_model</code>)</span>
+                            </div>
+                            <span class="lg-badge">Python Function &bull; LLM</span>
+                        </div>
+                        <p class="lg-node-desc">Reads current <code>AgentState</code>, calls the LLM, and returns a partial state update with either a tool request or a final answer.</p>
+                        <div class="lg-chips">
+                            <span class="lg-chip">Input: state["messages"]</span>
+                            <span class="lg-chip new-msg">Returns: {"messages": [ai_msg]}</span>
+                        </div>
+                    </div>
+
+                    <div class="lg-arrow">
+                        <span class="sym">&darr;</span>
+                        <span>State updated &rarr; evaluate routing</span>
+                    </div>
+
+                    <!-- Conditional Edge -->
+                    <div class="lg-node edge">
+                        <div class="lg-node-head">
+                            <div class="lg-node-title">
+                                <span class="lg-num amber">3</span>
+                                <span>Conditional Edge: <code>should_continue(state)</code></span>
+                            </div>
+                            <span class="lg-badge">Decision Router</span>
+                        </div>
+                        <p class="lg-node-desc">Inspects the latest message in <code>AgentState</code> after <code>agent</code> finishes and decides which path to take next.</p>
+                    </div>
+
+                    <!-- Branching Split -->
+                    <div class="lg-branches">
+                        <!-- Branch A: Loop to tools -->
+                        <div class="lg-branch-col">
+                            <div class="lg-arrow">
+                                <span class="sym">&darr;</span>
+                                <span class="lg-branch-tag cont">Returns "continue" (tool call needed)</span>
+                            </div>
+
+                            <div class="lg-node tools">
+                                <div class="lg-node-head">
+                                    <div class="lg-node-title">
+                                        <span class="lg-num red">2</span>
+                                        <span>Node: <code>tools</code> (<code>execute_tools</code>)</span>
+                                    </div>
+                                    <span class="lg-badge">Python Function &bull; Tool</span>
+                                </div>
+                                <p class="lg-node-desc">Runs the requested tool (e.g., SQL query) and returns the output as a partial state update.</p>
+                                <div class="lg-chips">
+                                    <span class="lg-chip new-msg">Returns: {"messages": [tool_msg]}</span>
+                                </div>
+                            </div>
+
+                            <div class="lg-loop-back">
+                                &#8635; Fixed Edge: <code>add_edge("tools", "agent")</code>, loops back to <code>agent</code>
+                            </div>
+                        </div>
+
+                        <!-- Branch B: Stop at END -->
+                        <div class="lg-branch-col">
+                            <div class="lg-arrow">
+                                <span class="sym">&darr;</span>
+                                <span class="lg-branch-tag stop">Returns "end" (no tool calls)</span>
+                            </div>
+
+                            <div class="lg-node end-node">
+                                <div class="lg-node-head">
+                                    <div class="lg-node-title">
+                                        <span class="lg-num green">&#10003;</span>
+                                        <span><code>END</code> (<code>__end__</code>)</span>
+                                    </div>
+                                    <span class="lg-badge">Finish</span>
+                                </div>
+                                <p class="lg-node-desc">Stops the state machine loop and returns the complete <code>AgentState</code> (with the final AI reply at index <code>-1</code>).</p>
+                                <div class="lg-chips">
+                                    <span class="lg-chip">Final response ready</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
     
     <div class="step">
         <h3>Step 2.1: Build the State Machine</h3>
-        <p>Create a file named <span class="inline-code">agent.py</span> to define the skeleton of your graph and verify database checkpoint creation:</p>
+        <p>Create a file named <span class="inline-code">agent.py</span> to set up the basic structure of your graph and check that database checkpoints are created:</p>
         <pre><code>import os
 from typing import TypedDict, Annotated
+from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.postgres import PostgresSaver
@@ -340,7 +2192,11 @@ workflow.add_conditional_edges("agent", should_continue, {"continue": "tools", "
 workflow.add_edge("tools", "agent")
 
 # 4. Setup DB Checkpointer and Compile
-pool = ConnectionPool(conninfo=DB_URI, max_size=20)
+pool = ConnectionPool(
+    conninfo=DB_URI,
+    max_size=20,
+    kwargs={"autocommit": True, "row_factory": dict_row},
+)
 checkpointer = PostgresSaver(pool)
 checkpointer.setup() # CRITICAL: Creates tables in DB if they don't exist
 
@@ -350,36 +2206,42 @@ app = workflow.compile(checkpointer=checkpointer)</code></pre>
             <h4>Code Walkthrough: Inside <span class="inline-code">agent.py</span></h4>
             <ul>
                 <li><strong>Section 1 (State Schema):</strong> <code>Annotated[list, add_messages]</code> tells LangGraph how to merge state updates. Without <code>add_messages</code>, every new reply would erase previous turns.</li>
-                <li><strong>Section 2 (Nodes &amp; Router):</strong> We stub out <code>call_model</code> and <code>execute_tools</code> first so we can validate our graph wiring and Postgres integration independently before introducing LLM latency or API costs.</li>
-                <li><strong>Section 3 (Topology Wiring):</strong> Notice <code>workflow.add_edge("tools", "agent")</code>. This creates the <strong>ReAct cycle</strong>—after tools execute, control <em>always</em> returns to the LLM so it can interpret the tool's output.</li>
-                <li><strong>Section 4 (Connection Pool &amp; Migration):</strong> <code>ConnectionPool(max_size=20)</code> maintains reusable TCP connections to PostgreSQL so concurrent Telegram users don't pay connection-handshake overhead. <code>checkpointer.setup()</code> automatically executes SQL DDL migrations to create the checkpoint tables on first startup.</li>
+                <li><strong>Section 2 (Nodes &amp; Router):</strong> We put simple placeholder versions of <code>call_model</code> and <code>execute_tools</code> first so we can test our graph setup and Postgres connection on their own before adding LLM wait times or API costs.</li>
+                <li><strong>Section 3 (Connecting the Graph):</strong> Notice <code>workflow.add_edge("tools", "agent")</code>. This creates the <strong>ReAct loop</strong>: after tools run, control <em>always</em> goes back to the LLM so it can read the tool's result.</li>
+                <li><strong>Section 4 (Connection Pool &amp; Setup):</strong> <code>ConnectionPool(max_size=20)</code> keeps reusable connections open to PostgreSQL so multiple Telegram users don't waste time reconnecting each time. Passing <code>autocommit=True</code> allows <code>checkpointer.setup()</code> to run <code>CREATE INDEX CONCURRENTLY</code> outside a transaction block, and <code>row_factory=dict_row</code> lets <code>PostgresSaver</code> read columns by name instead of tuple index.</li>
             </ul>
         </div>
     </div>
 
     <div class="expected-output">
         <h4>✅ Expected Output for Module 2</h4>
-        <p>Temporarily add <code>print(app.get_graph().draw_ascii())</code> at the bottom of <span class="inline-code">agent.py</span> and run <code>python agent.py</code> (remove the print statement afterward).</p>
-        <p>You should see a printed ASCII diagram showing <code>__start__ &rarr; agent &rarr; tools &rarr; agent &rarr; __end__</code> in your terminal. If you inspect your Postgres database (using DBeaver, pgAdmin, or <code>docker exec -it agent-postgres psql -U agent_user -d agent_db -c "\dt"</code>), you will see tables named <code>checkpoints</code>, <code>checkpoint_blobs</code>, and <code>checkpoint_writes</code> automatically created.</p>
+        <p>Temporarily add <code>print(app.get_graph().draw_mermaid())</code> at the bottom of <span class="inline-code">agent.py</span> and run <code>python agent.py</code> (remove the print statement afterward).</p>
+        <p>You should see a printed Mermaid graph definition connecting <code>__start__</code>, <code>agent</code>, <code>tools</code>, and <code>__end__</code> in your terminal (you can paste it into <a href="https://mermaid.live" target="_blank">mermaid.live</a> to view it visually, with no extra packages required). If you inspect your Postgres database (using DBeaver, pgAdmin, or <code>docker exec -it agent-postgres psql -U agent_user -d agent_db -c "\dt"</code>), you will see four tables automatically created by <code>checkpointer.setup()</code>:</p>
+        <ul>
+            <li><code>checkpoints</code>: Stores the main graph state snapshots and metadata for each <code>thread_id</code>.</li>
+            <li><code>checkpoint_blobs</code>: Stores the actual saved state data (such as message lists) separately from the main checkpoint row.</li>
+            <li><code>checkpoint_writes</code>: Logs the step-by-step updates returned by nodes during each superstep so the graph can recover cleanly if something fails mid-run.</li>
+            <li><code>checkpoint_migrations</code>: Tracks which database setup versions have already been applied, so running <code>checkpointer.setup()</code> on every startup safely skips steps that are already done.</li>
+        </ul>
     </div>
 
     <div class="transition">
-        <em>Transition: The agent has a brain and memory, but it's trapped inside our Python script. Let's give it eyes and a mouth by connecting it to Telegram's async interface.</em>
+        <em>Transition: The agent now has a brain and memory, but it's stuck inside our Python script. Let's connect it to Telegram so we can chat with it.</em>
     </div>
 
-    <h2>Module 3: Exposing via Telegram Async Bot</h2>
+    <h2>Module 3: Connecting to a Telegram Async Bot</h2>
     <div class="theory-box">
         <h3>Theory: Stateful Conversations on Stateless Platforms</h3>
-        <p>Messaging platforms like Telegram deliver every incoming chat message as an independent, stateless event. To transform isolated messages into a continuous, multi-turn conversation—while keeping different users completely isolated—we bridge Telegram's user identity to LangGraph's checkpointing system:</p>
+        <p>Messaging apps like Telegram send every incoming chat message as a separate, one-off event. To turn separate messages into one ongoing conversation, while keeping different users completely separate, we link each Telegram user's ID to LangGraph's checkpoints:</p>
         <ul>
-            <li><strong>Thread Isolation (<span class="inline-code">thread_id</span>):</strong> By extracting <code>update.effective_user.id</code> and passing it as <code>thread_id</code> inside the graph's <code>config</code> dictionary, PostgreSQL partitions conversation histories per user automatically. User A's queries never bleed into User B's context window.</li>
-            <li><strong>Long-Polling vs. Webhooks:</strong> In production, bots often use HTTPS Webhooks. During local development, <strong>Long-Polling</strong> (<span class="inline-code">run_polling()</span>) allows your local Python process to open an outbound connection to Telegram's servers and pull new messages immediately—requiring zero public IP addresses, SSL certificates, or tunneling tools like ngrok.</li>
-            <li><strong>Asynchronous Execution (<span class="inline-code">async/await</span>):</strong> Using non-blocking coroutines ensures network I/O (sending Telegram replies) yields control cleanly on the event loop.</li>
+            <li><strong>Thread Isolation (<span class="inline-code">thread_id</span>):</strong> By extracting <code>update.effective_user.id</code> and passing it as <code>thread_id</code> inside the graph's <code>config</code> dictionary, PostgreSQL keeps each user's chat history separate automatically. User A's messages never mix into User B's conversation.</li>
+            <li><strong>Long-Polling vs. Webhooks:</strong> In production, bots often use HTTPS Webhooks. During local development, <strong>Long-Polling</strong> (<span class="inline-code">run_polling()</span>) allows your local Python process to open an outbound connection to Telegram's servers and pull new messages immediately, requiring zero public IP addresses, SSL certificates, or tunneling tools like ngrok.</li>
+            <li><strong>Asynchronous Execution (<span class="inline-code">async/await</span>):</strong> Using non-blocking async functions lets the bot send and receive Telegram messages smoothly without freezing while waiting.</li>
         </ul>
     </div>
     
     <div class="step">
-        <h3>Step 3.1: Long-Polling Binding</h3>
+        <h3>Step 3.1: Connecting with Long-Polling</h3>
         <p>Create a file named <span class="inline-code">bot.py</span> to connect Telegram events to your compiled LangGraph <span class="inline-code">app</span>:</p>
         <pre><code>from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
@@ -390,6 +2252,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not update.message or not update.message.text:
+        return
+
     user_id = update.effective_user.id
     user_input = update.message.text
     
@@ -407,16 +2272,16 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 if __name__ == '__main__':
     bot_app = ApplicationBuilder().token(os.environ["TELEGRAM_BOT_TOKEN"]).build()
-    bot_app.add_handler(MessageHandler(filters.TEXT, handle_message))
+    bot_app.add_handler(MessageHandler(filters.TEXT & filters.UpdateType.MESSAGE, handle_message))
     print("Bot is polling... Waiting for messages from Telegram.")
     bot_app.run_polling()</code></pre>
 
         <div class="breakdown-box">
             <h4>Code Walkthrough: Inside <span class="inline-code">bot.py</span></h4>
             <ul>
-                <li><code>filters.TEXT</code>: Ensures our handler only triggers on text messages (ignoring stickers, photos, or voice notes unless explicitly handled).</li>
-                <li><code>config = {"configurable": {"thread_id": str(user_id)}}</code>: The critical binding key. LangGraph uses this string to look up existing rows in the Postgres <code>checkpoints</code> table before running the graph, and saves the updated message list back under this ID afterward.</li>
-                <li><code>response["messages"][-1]</code>: Because <code>AgentState</code> appends every message in chronological order (User &rarr; AI Tool Call &rarr; Tool Output &rarr; Final AI Answer), index <code>-1</code> always holds the agent's final synthesized response.</li>
+                <li><code>filters.TEXT &amp; filters.UpdateType.MESSAGE</code>: Ensures our handler only triggers on new text messages, ignoring stickers, photos, or edited message updates where <code>update.message</code> is <code>None</code>.</li>
+                <li><code>config = {"configurable": {"thread_id": str(user_id)}}</code>: The key link. LangGraph uses this ID to look up saved rows in the Postgres <code>checkpoints</code> table before running the graph, and saves the updated message list back under this ID afterward.</li>
+                <li><code>response["messages"][-1]</code>: Because <code>AgentState</code> adds every message in time order (User &rarr; AI Tool Call &rarr; Tool Result &rarr; Final AI Answer), index <code>-1</code> always holds the agent's final reply.</li>
             </ul>
         </div>
     </div>
@@ -428,60 +2293,109 @@ if __name__ == '__main__':
             <li>Open the Telegram app on your phone or desktop.</li>
             <li>Search for the bot you created in Step 1.3 (using the username ending in <code>bot</code>).</li>
             <li>Click <strong>START</strong> or send a message like <em>"Hello"</em>.</li>
-            <li>Your bot should reply instantly with <code>I am alive.</code> (our mocked LLM response from Module 2), confirming end-to-end connectivity from Telegram &rarr; Python &rarr; Postgres &rarr; Telegram.</li>
+            <li>Your bot should reply instantly with <code>I am alive.</code> (our mocked LLM response from Module 2), confirming the full connection works from Telegram &rarr; Python &rarr; Postgres &rarr; Telegram.</li>
         </ol>
     </div>
 
     <div class="transition">
-        <em>Transition: We now have a robust, stateful agent pipeline connected directly to your phone. Let's swap out the "mocked" chat persona for an analytical powerhouse: an Agent capable of autonomous Exploratory Data Analysis (EDA) via SQL.</em>
+        <em>Transition: We now have a reliable agent with memory connected right to your phone. Let's replace the placeholder reply with a real data assistant: an agent that can run Exploratory Data Analysis (EDA) with SQL on its own.</em>
     </div>
 
     <h2>Module 4: Data Science Use Case: Text-to-SQL EDA Agent</h2>
     <div class="theory-box">
-        <h3>Theory: Agentic SQL Execution & Autonomous Self-Correction</h3>
-        <p>Standard vector-based RAG (Retrieval-Augmented Generation) struggles with structured tabular data—chunking rows into embeddings destroys mathematical relationships, making aggregations like <code>SUM</code>, <code>AVG</code>, or <code>GROUP BY</code> unreliable.</p>
-        <p>Instead, we give the LLM direct access to a deterministic <code>execute_sql</code> tool and leverage three agentic principles:</p>
+        <h3>Theory: Running SQL &amp; Automatic Error Fixing</h3>
+        <p>Standard vector-based RAG (Retrieval-Augmented Generation) struggles with table data, because splitting rows into text chunks breaks the math and makes calculations like <code>SUM</code>, <code>AVG</code>, or <code>GROUP BY</code> unreliable.</p>
+        <p>Instead, we give the LLM direct access to a reliable <code>sql</code> tool and use three key ideas:</p>
         <ul>
-            <li><strong>Docstrings as Tool Schemas:</strong> The <code>@tool</code> decorator inspects your Python function signature and docstring to generate a JSON Schema sent to the LLM. Describing the exact table name (<code>sales</code>) and column types inside the docstring grounds the LLM so it writes accurate queries on the first try.</li>
-            <li><strong>Closed-Loop Error Recovery:</strong> If the LLM hallucinates a column name or writes invalid PostgreSQL syntax, our <code>try/except</code> block catches the database exception and returns the error message <em>as a string observation</em> rather than crashing the Python process. On the next loop iteration, the LLM reads the Postgres error, diagnoses its mistake, and writes a corrected query autonomously.</li>
-            <li><strong>High-Level Graph Compilation (<span class="inline-code">create_react_agent</span>):</strong> Once you understand how nodes, conditional edges, and state reducers work under the hood (Module 2), LangGraph's prebuilt <code>create_react_agent</code> compiles that exact ReAct topology in a single line while preserving full compatibility with our PostgreSQL <code>checkpointer</code>.</li>
+            <li><strong>Docstrings as Tool Schemas:</strong> The <code>@tool</code> decorator reads your Python function name, inputs, and docstring to build a JSON schema for the LLM. Listing the exact table name (<code>sales</code>) and column types in the docstring guides the LLM so it writes accurate queries on the first try.</li>
+            <li><strong>Automatic Error Fixing:</strong> If the LLM makes up a column name or writes invalid PostgreSQL syntax, our <code>try/except</code> block catches the database error and sends the error text back <em>as a tool result</em> instead of crashing the program. On the next loop, the LLM reads the Postgres error, spots its mistake, and writes a fixed query on its own.</li>
+            <li><strong>Quick Graph Setup (<span class="inline-code">create_agent</span>):</strong> Once you understand how nodes, conditional edges, and state updates work behind the scenes (Module 2), LangGraph's prebuilt <code>create_agent</code> builds that exact ReAct loop in a single line while still working smoothly with our PostgreSQL <code>checkpointer</code>.</li>
         </ul>
     </div>
 
     <div class="step">
-        <h3>Step 4.1: Seed Dummy Data & Create the SQL Tool</h3>
-        <p>Replace the contents of <span class="inline-code">agent.py</span> to seed a sample <span class="inline-code">sales</span> table in PostgreSQL, bind the <span class="inline-code">execute_sql</span> tool, and initialize the Llama-3 70B reasoning model:</p>
+        <h3>Step 4.1: Add Sample Data &amp; Create the SQL Tool</h3>
+        <p>Replace the contents of <span class="inline-code">agent.py</span> to add a sample <span class="inline-code">sales</span> table in PostgreSQL, connect the <span class="inline-code">sql</span> tool, and set up the <code>openai/gpt-oss-120b</code> model:</p>
         <pre><code>import os
+from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 from langgraph.checkpoint.postgres import PostgresSaver
 from langchain_core.tools import tool
 from langchain_groq import ChatGroq
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 import pandas as pd
 from sqlalchemy import create_engine
 from dotenv import load_dotenv
+from langchain_core.globals import set_debug
+set_debug(False)  # Set to True to inspect every prompt and tool call in the terminal
 
 load_dotenv()
 DB_URI = os.getenv("DB_URI")
 engine = create_engine(DB_URI)
 
 # 0. Initialize PostgreSQL Checkpointer (Persisted from Module 2)
-pool = ConnectionPool(conninfo=DB_URI, max_size=20)
+pool = ConnectionPool(
+    conninfo=DB_URI,
+    max_size=20,
+    kwargs={"autocommit": True, "row_factory": dict_row},
+)
 checkpointer = PostgresSaver(pool)
 checkpointer.setup()
 
-# 1. Seed Dummy Data (Run once on startup)
+# 1. Seed Rich Sample Sales Data (16 rows across dates, regions, categories, reps, and units)
 df = pd.DataFrame({
-    "product": ["Widget A", "Widget B", "Widget A", "Widget C"], 
-    "revenue": [100.50, 200.00, 150.25, 300.75],
-    "sales_rep": ["Alice", "Bob", "Alice", "Charlie"]
+    "order_id": list(range(101, 117)),
+    "order_date": [
+        "2026-01-05", "2026-01-12", "2026-01-19", "2026-01-28",
+        "2026-02-04", "2026-02-11", "2026-02-18", "2026-02-25",
+        "2026-03-03", "2026-03-10", "2026-03-17", "2026-03-24",
+        "2026-04-02", "2026-04-09", "2026-04-16", "2026-04-23",
+    ],
+    "region": [
+        "North", "South", "East", "West",
+        "North", "South", "East", "West",
+        "North", "South", "East", "West",
+        "North", "South", "East", "West",
+    ],
+    "category": [
+        "Hardware", "Hardware", "Software", "Hardware",
+        "Software", "Hardware", "Hardware", "Software",
+        "Hardware", "Software", "Hardware", "Hardware",
+        "Software", "Hardware", "Software", "Hardware",
+    ],
+    "product": [
+        "Widget A", "Widget B", "Pro Plan", "Widget C",
+        "Pro Plan", "Widget A", "Widget B", "Starter Plan",
+        "Widget C", "Pro Plan", "Widget A", "Widget B",
+        "Starter Plan", "Widget C", "Pro Plan", "Widget A",
+    ],
+    "units": [2, 1, 3, 2, 4, 3, 2, 5, 1, 2, 4, 3, 6, 2, 5, 2],
+    "unit_price": [
+        50.25, 200.00, 120.00, 150.50,
+        120.00, 50.25, 200.00, 45.00,
+        301.00, 120.00, 50.25, 200.00,
+        45.00, 301.00, 120.00, 50.25,
+    ],
+    "revenue": [
+        100.50, 200.00, 360.00, 301.00,
+        480.00, 150.75, 400.00, 225.00,
+        301.00, 240.00, 201.00, 600.00,
+        270.00, 602.00, 600.00, 100.50,
+    ],
+    "sales_rep": [
+        "Alice", "Bob", "Alice", "Charlie",
+        "Diana", "Alice", "Bob", "Diana",
+        "Charlie", "Alice", "Bob", "Charlie",
+        "Diana", "Bob", "Alice", "Diana",
+    ],
 })
+df["order_date"] = pd.to_datetime(df["order_date"]).dt.date
 df.to_sql("sales", engine, if_exists="replace", index=False)
 
-# 2. Define the Tool
+# 2. Define the Tool (single-word name prevents underscore drops on Groq)
 @tool
-def execute_sql(query: str) -> str:
-    """Executes a SQL query on the PostgreSQL database. 
+def sql(query: str) -> str:
+    """Runs a SQL query on the PostgreSQL database and returns a Markdown table.
     The database has a table called 'sales' with columns: product (TEXT), revenue (FLOAT), sales_rep (TEXT)."""
     print(f"[TOOL EXECUTION] Running SQL: {query}")
     try:
@@ -491,18 +2405,20 @@ def execute_sql(query: str) -> str:
         return f"Error executing query: {str(e)}. Please rewrite the query and try again."
 
 # 3. Initialize the Real LLM
-llm = ChatGroq(model="llama3-70b-8192")
-tools = [execute_sql]
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
+tools = [sql]
 
 # 4. Use the pre-built ReAct Agent constructor (replaces manual graph routing)
-app = create_react_agent(llm, tools, checkpointer=checkpointer)</code></pre>
+app = create_agent(llm, tools, checkpointer=checkpointer)</code></pre>
 
         <div class="breakdown-box">
-            <h4>Code Walkthrough & Production Considerations</h4>
+            <h4>Code Walkthrough &amp; Production Tips</h4>
             <ul>
-                <li><strong>Markdown Table Formatting (<code>result.to_markdown()</code>):</strong> LLMs parse Markdown tables significantly more cleanly than raw Python tuples or unformatted DataFrame strings, reducing arithmetic interpretation errors.</li>
-                <li><strong>Multi-Turn Memory in Action:</strong> Because <code>checkpointer=checkpointer</code> is attached to <code>create_react_agent</code>, you can ask follow-up questions on Telegram (e.g., <em>"Who sold the most?"</em> followed by <em>"What products did they sell?"</em>) and the agent will resolve <em>"they"</em> from its PostgreSQL thread history.</li>
-                <li><strong>Production Security Note:</strong> In production deployments, always connect Text-to-SQL agents using a restricted <strong>read-only</strong> PostgreSQL role (<code>GRANT SELECT ON ...</code>) so prompt injection cannot execute <code>DROP TABLE</code> or <code>DELETE</code> statements.</li>
+                <li><strong>Single-Word Tool Names &amp; <code>temperature=0</code>:</strong> Setting <code>temperature=0</code> keeps tool calls consistent, and naming the tool <code>sql</code> (with no underscore) avoids Groq <code>tool_use_failed</code> errors where models accidentally drop underscores (such as calling <code>executesql</code> instead of <code>execute_sql</code>).</li>
+                <li><strong>Debugging Prompts (<code>set_debug</code>):</strong> Flip <code>set_debug(False)</code> to <code>True</code> anytime you want to inspect the exact message history and JSON tool schemas sent to the LLM.</li>
+                <li><strong>Markdown Table Formatting (<code>result.to_markdown()</code>):</strong> LLMs read Markdown tables much more easily than raw Python tuples or plain DataFrame text, cutting down on math mistakes.</li>
+                <li><strong>Multi-Turn Memory in Action:</strong> Because <code>checkpointer=checkpointer</code> is attached to <code>create_agent</code>, you can ask follow-up questions on Telegram (e.g., <em>"Who sold the most?"</em> followed by <em>"What products did they sell?"</em>) and the agent will know who <em>"they"</em> refers to from its PostgreSQL chat history.</li>
+                <li><strong>Production Security Note:</strong> In production setups, always connect Text-to-SQL agents using a restricted <strong>read-only</strong> PostgreSQL role (<code>GRANT SELECT ON ...</code>) so prompt injection cannot execute <code>DROP TABLE</code> or <code>DELETE</code> statements.</li>
             </ul>
         </div>
     </div>
@@ -510,11 +2426,367 @@ app = create_react_agent(llm, tools, checkpointer=checkpointer)</code></pre>
     <div class="expected-output">
         <h4>✅ Expected Output for Module 4 (Talking to your Bot)</h4>
         <ol>
-            <li>Stop your running bot (<kbd>Ctrl+C</kbd>) and restart it with <code>python bot.py</code> so it loads the updated <span class="inline-code">agent.py</span>.</li>
-            <li>Message your Telegram bot: <em>"Calculate the total revenue for Widget A."</em></li>
-            <li><strong>Success:</strong> Watch your terminal print <code>[TOOL EXECUTION] Running SQL: SELECT SUM(revenue) ...</code>, and receive the reply on Telegram: <em>"The total revenue for Widget A is 250.75."</em></li>
-            <li><strong>Multi-Turn &amp; Analytical Test:</strong> Send a follow-up message like <em>"Which sales rep performed best, and how much did they beat second place by?"</em> Watch the agent write a <code>GROUP BY</code> / <code>ORDER BY</code> query, compute the difference, and answer cleanly—or self-correct automatically if a query throws an error.</li>
+            <li>Stop your running bot (<kbd>Ctrl+C</kbd>) and restart it with <code>python bot.py</code> so it loads the updated <span class="inline-code">agent.py</span> and seeds the <code>sales</code> table.</li>
+            <li>In a second terminal, run the command below to inspect the seeded <code>sales</code> table in tabular form before asking the bot:
+                <pre><code>docker exec -it agent-postgres psql -U agent_user -d agent_db -c "SELECT * FROM sales;"</code></pre>
+                You should see all 16 rows across four months (<code>2026-01</code> to <code>2026-04</code>), four regions, two categories, and four sales reps printed neatly as a table.
+            </li>
+            <li>Message your Telegram bot: <em>"Calculate the total revenue and total units sold for Widget A."</em></li>
+            <li><strong>Success:</strong> Watch your terminal print <code>[TOOL EXECUTION] Running SQL: ...</code>, and receive the reply on Telegram showing <code>452.00</code> in revenue across <code>11</code> units.</li>
+            <li><strong>Multi-Turn &amp; Data Analysis Test:</strong> Try follow-up questions like <em>"Which sales rep generated the most revenue overall?"</em>, <em>"Compare monthly revenue by category (Hardware vs Software)"</em>, or <em>"Which region had the highest average revenue per order?"</em> Watch the agent write multi-column or grouped queries and fix itself automatically if a query hits an error.</li>
         </ol>
+    </div>
+
+
+    <div class="transition">
+        <em>Transition: Your agent can now query PostgreSQL and reply with exact numbers. What if a user asks to "draw a bar chart" or "send an image"? Let's extend our agent with a second tool that turns SQL results into PNG charts and delivers them directly in Telegram.</em>
+    </div>
+
+    <h2>Module 5: Adding a New Tool (Chart Image Generator)</h2>
+    <div class="theory-box">
+        <h3>Theory: Multi-Tool Routing &amp; Sending Files Through Telegram</h3>
+        <p>One of the biggest benefits of agentic graphs is how easy it is to add new skills. You do not write <code>if/else</code> rules to decide when to run SQL versus when to draw a chart. Instead, you add a second <code>@tool</code> function to your <code>tools</code> list, and the LLM chooses the right tool by reading each docstring.</p>
+        <p>Because an LLM only reads and writes text, returning a chart image follows a simple two-part handoff:</p>
+        <ul>
+            <li><strong>Step A (Tool Saves PNG &amp; Returns a Text Marker):</strong> The <code>chart</code> tool runs a 2-column SQL query, plots a bar chart with <code>matplotlib</code>, saves it as a local PNG file, and returns a short text tag like <code>CHART_SAVED:chart_a1b2c3d4.png</code> as its <code>ToolMessage</code>.</li>
+            <li><strong>Step B (Telegram Bot Detects Marker &amp; Sends Photo):</strong> After <code>app.invoke()</code> finishes, <code>bot.py</code> scans the <code>ToolMessage</code> items created during <em>this turn</em>. Whenever it sees <code>CHART_SAVED:</code>, it uploads the PNG via <code>update.message.reply_photo()</code>, deletes the temporary file, and then sends the agent's text summary.</li>
+        </ul>
+
+        <div class="mt-diagram">
+            <div class="mt-title-bar">Multi-Tool Selection &amp; Image Delivery Flow</div>
+
+            <div class="mt-box llm">
+                <div class="mt-head">
+                    <span class="mt-title">LLM Reads User Prompt &amp; Tool Docstrings</span>
+                    <span class="mt-badge">tools = [sql, chart]</span>
+                </div>
+                <p class="mt-desc">Compares the user's request against each tool description and picks the best match automatically.</p>
+            </div>
+
+            <div class="mt-grid">
+                <div class="mt-col">
+                    <div class="mt-arrow">
+                        <span class="sym">&darr;</span>
+                        <span>Text question (e.g., "Total revenue?")</span>
+                    </div>
+                    <div class="mt-box sql">
+                        <div class="mt-head">
+                            <span class="mt-title">@tool sql(query)</span>
+                            <span class="mt-badge">Text Data</span>
+                        </div>
+                        <p class="mt-desc">Runs SQL on PostgreSQL and returns a Markdown table to the LLM.</p>
+                        <div class="mt-chips">
+                            <span class="mt-chip">ToolMessage: Markdown Table</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-col">
+                    <div class="mt-arrow">
+                        <span class="sym">&darr;</span>
+                        <span>Visual request (e.g., "Draw a bar chart")</span>
+                    </div>
+                    <div class="mt-box chart">
+                        <div class="mt-head">
+                            <span class="mt-title">@tool chart(query, title)</span>
+                            <span class="mt-badge">PNG Generator</span>
+                        </div>
+                        <p class="mt-desc">Runs a 2-column SQL query, renders a <code>matplotlib</code> bar chart, and saves a local PNG file.</p>
+                        <div class="mt-chips">
+                            <span class="mt-chip">ToolMessage: CHART_SAVED:chart_xxxx.png</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-arrow">
+                <span class="sym">&darr;</span>
+                <span>Graph finishes &rarr; returns updated <code>AgentState</code> to <code>bot.py</code></span>
+            </div>
+
+            <div class="mt-box bot">
+                <div class="mt-head">
+                    <span class="mt-title">Telegram Handler Inspects Current Turn Messages</span>
+                    <span class="mt-badge">bot.py</span>
+                </div>
+                <p class="mt-desc">Checks all <code>ToolMessage</code> entries after the latest <code>HumanMessage</code>. If a <code>CHART_SAVED:</code> path is found, sends the image and deletes the temp file.</p>
+                <div class="mt-chips">
+                    <span class="mt-chip">reply_photo(photo)</span>
+                    <span class="mt-chip">os.remove(img_path)</span>
+                    <span class="mt-chip">reply_text(final_text)</span>
+                </div>
+            </div>
+
+            <div class="mt-arrow">
+                <span class="sym">&darr;</span>
+            </div>
+
+            <div class="mt-box output">
+                <div class="mt-head">
+                    <span class="mt-title">&#10003; User Receives Chart PNG + Written Summary on Telegram</span>
+                    <span class="mt-badge">Complete Reply</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 5.1: Install Matplotlib</h3>
+        <p>Inside your active virtual environment, install <code>matplotlib</code> so Python can render chart images to disk:</p>
+        <pre><code>pip install matplotlib</code></pre>
+    </div>
+
+    <div class="step">
+        <h3>Step 5.2: Add the <code>chart</code> Tool in <span class="inline-code">agent.py</span></h3>
+        <p>Update <span class="inline-code">agent.py</span> to define the new <code>chart</code> tool and register both tools in <code>tools = [sql, chart]</code>:</p>
+        <pre><code>import os
+import uuid
+import matplotlib
+matplotlib.use("Agg")  # Required on macOS/servers when plotting outside a GUI window
+import matplotlib.pyplot as plt
+import pandas as pd
+from dotenv import load_dotenv
+from psycopg.rows import dict_row
+from psycopg_pool import ConnectionPool
+from sqlalchemy import create_engine
+from langchain_core.globals import set_debug
+from langchain_core.tools import tool
+from langchain_groq import ChatGroq
+from langgraph.checkpoint.postgres import PostgresSaver
+from langchain.agents import create_agent
+
+set_debug(False)
+
+load_dotenv()
+DB_URI = os.getenv("DB_URI")
+engine = create_engine(DB_URI)
+
+# 0. Initialize PostgreSQL Checkpointer
+pool = ConnectionPool(
+    conninfo=DB_URI,
+    max_size=20,
+    kwargs={"autocommit": True, "row_factory": dict_row},
+)
+checkpointer = PostgresSaver(pool)
+checkpointer.setup()
+
+# 1. Seed Rich Sample Sales Data (16 rows across dates, regions, categories, reps, and units)
+df = pd.DataFrame({
+    "order_id": list(range(101, 117)),
+    "order_date": [
+        "2026-01-05", "2026-01-12", "2026-01-19", "2026-01-28",
+        "2026-02-04", "2026-02-11", "2026-02-18", "2026-02-25",
+        "2026-03-03", "2026-03-10", "2026-03-17", "2026-03-24",
+        "2026-04-02", "2026-04-09", "2026-04-16", "2026-04-23",
+    ],
+    "region": [
+        "North", "South", "East", "West",
+        "North", "South", "East", "West",
+        "North", "South", "East", "West",
+        "North", "South", "East", "West",
+    ],
+    "category": [
+        "Hardware", "Hardware", "Software", "Hardware",
+        "Software", "Hardware", "Hardware", "Software",
+        "Hardware", "Software", "Hardware", "Hardware",
+        "Software", "Hardware", "Software", "Hardware",
+    ],
+    "product": [
+        "Widget A", "Widget B", "Pro Plan", "Widget C",
+        "Pro Plan", "Widget A", "Widget B", "Starter Plan",
+        "Widget C", "Pro Plan", "Widget A", "Widget B",
+        "Starter Plan", "Widget C", "Pro Plan", "Widget A",
+    ],
+    "units": [2, 1, 3, 2, 4, 3, 2, 5, 1, 2, 4, 3, 6, 2, 5, 2],
+    "unit_price": [
+        50.25, 200.00, 120.00, 150.50,
+        120.00, 50.25, 200.00, 45.00,
+        301.00, 120.00, 50.25, 200.00,
+        45.00, 301.00, 120.00, 50.25,
+    ],
+    "revenue": [
+        100.50, 200.00, 360.00, 301.00,
+        480.00, 150.75, 400.00, 225.00,
+        301.00, 240.00, 201.00, 600.00,
+        270.00, 602.00, 600.00, 100.50,
+    ],
+    "sales_rep": [
+        "Alice", "Bob", "Alice", "Charlie",
+        "Diana", "Alice", "Bob", "Diana",
+        "Charlie", "Alice", "Bob", "Charlie",
+        "Diana", "Bob", "Alice", "Diana",
+    ],
+})
+df["order_date"] = pd.to_datetime(df["order_date"]).dt.date
+df.to_sql("sales", engine, if_exists="replace", index=False)
+
+# 2. Define Tools
+@tool
+def sql(query: str) -> str:
+    """Runs a SQL query on the PostgreSQL database and returns a Markdown table.
+Table 'sales' has columns: order_id (INT), order_date (DATE), region (TEXT), category (TEXT), product (TEXT), units (INT), unit_price (FLOAT), revenue (FLOAT), sales_rep (TEXT)."""
+    print(f"[TOOL EXECUTION] Running SQL: {query}")
+    try:
+        result = pd.read_sql(query, engine)
+        return result.to_markdown()
+    except Exception as e:
+        return f"Error executing query: {str(e)}. Please rewrite the query and try again."
+
+@tool
+def chart(query: str, title: str) -> str:
+    """Runs a 2-column SQL query (first column = label, second column = numeric value)
+    and saves a bar chart PNG image for the user.
+Table 'sales' has columns: order_id (INT), order_date (DATE), region (TEXT), category (TEXT), product (TEXT), units (INT), unit_price (FLOAT), revenue (FLOAT), sales_rep (TEXT)."""
+    print(f"[TOOL EXECUTION] Generating Chart: {title} | SQL: {query}")
+    try:
+        result = pd.read_sql(query, engine)
+        if result.empty or result.shape[1] &lt; 2:
+            return "Query must return at least 2 columns (label and numeric value)."
+
+        x_col, y_col = result.columns[0], result.columns[1]
+        fig, ax = plt.subplots(figsize=(7, 4))
+        ax.bar(result[x_col].astype(str), result[y_col], color="#0366d6")
+        ax.set_title(title)
+        ax.set_xlabel(x_col)
+        ax.set_ylabel(y_col)
+        plt.tight_layout()
+
+        filepath = f"chart_{uuid.uuid4().hex[:8]}.png"
+        fig.savefig(filepath, dpi=150)
+        plt.close(fig)
+        return f"CHART_SAVED:{filepath}"
+    except Exception as e:
+        return f"Error generating chart: {str(e)}. Please fix the SQL query and try again."
+
+# 3. Initialize LLM &amp; Register Both Tools
+llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
+tools = [sql, chart]
+
+app = create_agent(llm, tools, checkpointer=checkpointer)</code></pre>
+
+        <div class="breakdown-box">
+            <h4>Code Walkthrough: Adding a New Tool</h4>
+            <ul>
+                <li><strong>Non-GUI Backend (<code>matplotlib.use("Agg")</code>):</strong> Must appear <em>before</em> importing <code>pyplot</code>. Without it, macOS or Linux servers can crash when creating plots inside a background bot process.</li>
+                <li><strong>Unique Filenames (<code>uuid.uuid4().hex[:8]</code>):</strong> Prevents two Telegram users requesting charts at the same time from overwriting each other's PNG file.</li>
+                <li><strong>Self-Correcting Charts:</strong> Just like <code>sql</code>, the <code>try/except</code> block returns any database or column error as text so the LLM can fix the SQL query and retry drawing the chart on its own.</li>
+                <li><strong>Registering the Tool:</strong> Adding <code>chart</code> to <code>tools = [sql, chart]</code> is the only wiring step required for LangGraph and the LLM to discover and use the new tool.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="step">
+        <h3>Step 5.3: Update <span class="inline-code">bot.py</span> to Deliver Images &amp; Handle API Retries</h3>
+        <p>Update <span class="inline-code">bot.py</span> so it detects any <code>CHART_SAVED:</code> marker created in the current turn, uploads the image with <code>reply_photo</code>, cleans up the temporary PNG, and retries automatically if Groq returns a transient <code>tool_use_failed</code> error:</p>
+        <pre><code>import os
+from dotenv import load_dotenv
+from groq import BadRequestError
+from langchain_core.messages import HumanMessage, ToolMessage
+from telegram import Update
+from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
+from agent import app
+
+load_dotenv()
+
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    if not update.message or not update.message.text:
+        return
+
+    user_id = update.effective_user.id
+    user_input = update.message.text
+    print(f"Received message from {user_id}: {user_input}")
+
+    config = {"configurable": {"thread_id": str(user_id)}}
+
+    try:
+        response = app.invoke({"messages": [("user", user_input)]}, config)
+    except BadRequestError as e:
+        if "tool_use_failed" in str(e):
+            # Retry the failed step from the saved checkpoint without duplicating the user message
+            response = app.invoke(None, config)
+        else:
+            await update.message.reply_text("Sorry, I hit an API error. Please try again.")
+            return
+
+    msgs = response["messages"]
+
+    # Send any chart PNGs generated during THIS turn only
+    last_human_idx = max(i for i, m in enumerate(msgs) if isinstance(m, HumanMessage))
+    for msg in msgs[last_human_idx + 1:]:
+        if isinstance(msg, ToolMessage) and str(msg.content).startswith("CHART_SAVED:"):
+            img_path = str(msg.content).split("CHART_SAVED:", 1)[1].strip()
+            if os.path.exists(img_path):
+                with open(img_path, "rb") as photo:
+                    await update.message.reply_photo(photo=photo)
+                os.remove(img_path)
+
+    # Send the final text reply
+    final_msg = msgs[-1]
+    final_text = final_msg["content"] if isinstance(final_msg, dict) else final_msg.content
+    if final_text:
+        await update.message.reply_text(final_text)
+
+if __name__ == "__main__":
+    bot_app = ApplicationBuilder().token(os.environ["TELEGRAM_BOT_TOKEN"]).build()
+    bot_app.add_handler(
+        MessageHandler(filters.TEXT &amp; filters.UpdateType.MESSAGE, handle_message)
+    )
+    print("Bot is polling... Waiting for messages from Telegram.")
+    bot_app.run_polling()</code></pre>
+
+        <div class="breakdown-box">
+            <h4>Code Walkthrough: Image Handoff &amp; Safety</h4>
+            <ul>
+                <li><strong>Scanning Only the Current Turn (<code>msgs[last_human_idx + 1:]</code>):</strong> Because PostgreSQL stores the entire chat history in <code>response["messages"]</code>, slicing from the most recent <code>HumanMessage</code> ensures old chart tags from earlier turns are ignored.</li>
+                <li><strong>Automatic Cleanup (<code>os.remove(img_path)</code>):</strong> Deletes each temporary PNG right after Telegram uploads it so your project folder stays clean.</li>
+                <li><strong>Graceful Retry (<code>app.invoke(None, config)</code>):</strong> If Groq rejects a malformed tool call with <code>tool_use_failed</code>, calling <code>invoke(None, config)</code> resumes from the saved PostgreSQL checkpoint instead of crashing the bot or adding a duplicate user message.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="warning-box">
+        <strong>Troubleshooting Tip (Clearing a Stuck Thread):</strong> If an earlier crash leaves an unanswered message in PostgreSQL for your user ID, you can clear that user's saved thread cleanly before restarting <code>bot.py</code>:
+        <pre><code>docker exec -it agent-postgres psql -U agent_user -d agent_db -c "
+DELETE FROM checkpoint_writes WHERE thread_id = 'YOUR_USER_ID';
+DELETE FROM checkpoint_blobs WHERE thread_id = 'YOUR_USER_ID';
+DELETE FROM checkpoints WHERE thread_id = 'YOUR_USER_ID';
+"</code></pre>
+    </div>
+
+    <div class="expected-output">
+        <h4>✅ Expected Output for Module 5 (Charts on Telegram)</h4>
+        <ol>
+            <li>Stop your running bot (<kbd>Ctrl+C</kbd>) and restart it with <code>python bot.py</code> so it loads both tools.</li>
+            <li>Message your Telegram bot: <em>"Draw a bar chart of total revenue by product."</em></li>
+            <li><strong>Success:</strong> Watch your terminal print <code>[TOOL EXECUTION] Generating Chart: ... | SQL: SELECT product, SUM(revenue) ...</code>, and receive a clean PNG bar chart directly in Telegram followed by a short text summary.</li>
+            <li><strong>Multi-Tool Follow-Up Test:</strong> Ask <em>"Now chart total revenue by sales rep"</em> to test another chart, then ask a plain question like <em>"What is the overall average revenue?"</em> to confirm the agent switches back to the <code>sql</code> tool on its own.</li>
+        </ol>
+    </div>
+
+
+    <div class="transition">
+        <em>Transition: You now have the full stack running end to end, from isolated local services to a multi-tool agent with lasting memory on Telegram. Let's wrap up with what you built and where you can take it next.</em>
+    </div>
+
+    <h2>Course Conclusion: What You Built &amp; Next Steps</h2>
+    <div class="theory-box">
+        <h3>Course Wrap-Up</h3>
+        <p>Over this course, you moved past single-prompt chat wrappers and built a stateful AI agent that can hold multi-turn conversations, query a live relational database, fix its own SQL mistakes, and generate chart images delivered straight to Telegram.</p>
+        <ul>
+            <li><strong>Isolated Local Setup (Module 00 &amp; Module 1):</strong> Separated your Python packages in a virtual environment and ran PostgreSQL inside Docker on port <code>5432</code>.</li>
+            <li><strong>ReAct Control Flow &amp; Checkpoints (Module 0 &amp; Module 2):</strong> Built a looping reasoning and tool-calling workflow backed by <code>PostgresSaver</code> so each user's chat history stays saved and separate by <code>thread_id</code>.</li>
+            <li><strong>Async Chat Interface (Module 3):</strong> Connected your graph to Telegram using non-blocking polling so users can chat naturally across turns.</li>
+            <li><strong>Text-to-SQL &amp; Multi-Tool Charts (Module 4 &amp; Module 5):</strong> Added a <code>sql</code> tool for data analysis and a <code>chart</code> tool using <code>matplotlib</code> to render and send PNG charts in Telegram.</li>
+        </ul>
+    </div>
+
+    <div class="breakdown-box">
+        <h4>Ideas to Extend Your Agent</h4>
+        <ul>
+            <li><strong>Add More Data Tables or Tools:</strong> Connect extra tables (such as customers, inventory, or targets) or add new <code>@tool</code> helpers like CSV export or summary reports.</li>
+            <li><strong>Tighten Database Access:</strong> Use a read-only PostgreSQL user for analytical queries so the agent can read data without risking accidental table edits.</li>
+            <li><strong>Move to Production Hosting:</strong> Deploy your Python bot and PostgreSQL database to a cloud server or managed database service, and switch from polling to webhooks if needed.</li>
+        </ul>
     </div>
 
 </body>
