@@ -34,12 +34,12 @@
         th { background: #f1f8ff; color: #0366d6; font-weight: 600; }
         tr:nth-child(even) td { background: #fafbfc; }
 
-        /* Pillar Cards for Module 0 */
+        /* Pillar Cards for Module 2 */
         .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 16px 0; }
         .pillar-card { background: #f8f9fa; border: 1px solid #e1e4e8; border-top: 3px solid #6f42c1; border-radius: 6px; padding: 14px 16px; }
         .pillar-card h4 { margin-top: 0; color: #5a32a3; }
 
-        /* System Architecture Diagram (0.4) */
+        /* System Architecture Diagram (2.4) */
         .arch-diagram {
             display: flex;
             flex-direction: column;
@@ -267,7 +267,7 @@
             .arch-sym-mobile { display: inline; }
         }
 
-        /* Environment Isolation Diagram */
+        /* Environment Isolation Diagram (Module 1) */
         .iso-diagram {
             display: flex;
             flex-direction: column;
@@ -388,7 +388,7 @@
             color: #586069;
         }
 
-        /* ReAct Paradigm Diagram */
+        /* ReAct Paradigm Diagram (2.2) */
         .react-diagram {
             display: flex;
             flex-direction: column;
@@ -615,7 +615,7 @@
             .sym-mobile { display: inline; }
         }
 
-        /* End-to-End Request Lifecycle Trace Diagram (0.5) */
+        /* End-to-End Request Lifecycle Trace Diagram (2.5) */
         .trace-diagram {
             display: flex;
             flex-direction: column;
@@ -848,7 +848,7 @@
             .trace-num { left: -28px; width: 22px; height: 22px; font-size: 11px; }
         }
 
-        /* Graph-Based Control Flow & State Reducers Diagram (Module 2) */
+        /* Graph-Based Control Flow & State Reducers Diagram (Module 4) */
         .lg-diagram {
             display: flex;
             flex-direction: column;
@@ -1166,7 +1166,7 @@
             .lg-sym-mobile { display: inline; }
         }
 
-        /* Multi-Tool & Image Delivery Diagram (Module 5) */
+        /* Multi-Tool & Image Delivery Diagram (Module 7) */
         .mt-diagram {
             display: flex;
             flex-direction: column;
@@ -1303,9 +1303,9 @@
     <p><strong>Stack:</strong> Python, LangGraph, python-telegram-bot, PostgreSQL, Docker</p>
     <p><strong>Course Objective:</strong> Move past simple single-prompt LLM wrappers by building a production-ready AI agent with lasting multi-turn memory, async chat replies through Telegram, and tools it can run on its own for self-correcting SQL data analysis and chart image generation.</p>
     
-    <h2>Module 00: Initial Environment Setup</h2>
+    <h2>Module 1: Initial Environment Setup</h2>
     <div class="theory-box">
-        <h3>Module Overview: Why Environment Isolation Matters</h3>
+        <h3>Theory: Why Environment Isolation Matters</h3>
         <p>Agentic apps combine <strong>application code</strong> (Python workflow code), <strong>external network APIs</strong> (LLMs and messaging webhooks), and <strong>stateful infrastructure</strong> (databases). Before writing any agent code, we set up two clean boundaries on your computer:</p>
         <ul>
             <li><strong>Application Runtime Isolation (Python + Virtual Environments):</strong> Keeps project dependencies (such as specific versions of <span class="inline-code">langgraph</span> and <span class="inline-code">psycopg</span>) separate from your operating system's main Python installation.</li>
@@ -1376,7 +1376,7 @@
     </div>
     
     <div class="step">
-        <h3>Step 0.1: Install Python (System Runtime)</h3>
+        <h3>Step 1.1: Install Python (System Runtime)</h3>
         <p>You need <strong>Python 3.10 or higher</strong> because modern agent frameworks rely heavily on asynchronous execution (<span class="inline-code">asyncio</span>) and strict type annotations (<span class="inline-code">TypedDict</span>, <span class="inline-code">Annotated</span>) added and made stable in Python 3.10+.</p>
         <ul>
             <li><strong>Windows/Mac:</strong> Go to <a href="https://www.python.org/downloads/" target="_blank">python.org/downloads</a> and run the installer. <strong>Important for Windows:</strong> Check the box that says <em>"Add python.exe to PATH"</em> during setup so your terminal can find Python from any folder.</li>
@@ -1385,7 +1385,7 @@
     </div>
 
     <div class="step">
-        <h3>Step 0.2: Install Docker Engine</h3>
+        <h3>Step 1.2: Install Docker Engine</h3>
         <p>Docker packages software and all its filesystem dependencies into standardized units called <strong>containers</strong>. Instead of installing PostgreSQL directly on Windows/macOS, we download an official Postgres image and run it on its own separate network port.</p>
         <ul>
             <li><strong>Windows/Mac:</strong> Download and install <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop</a>. Once installed, open the application and make sure Docker Engine shows as <strong>"Running"</strong> (usually a green whale icon in your system tray/menu bar).</li>
@@ -1394,12 +1394,12 @@
     </div>
 
     <div class="step">
-        <h3>Step 0.3: IDE and Terminal Setup</h3>
+        <h3>Step 1.3: IDE and Terminal Setup</h3>
         <p>You will run ongoing background programs (the database container and the Telegram bot poller) along with quick test commands. If you don't have a code editor, download <a href="https://code.visualstudio.com/" target="_blank">Visual Studio Code (VS Code)</a>. Open VS Code, go to <code>Terminal -> New Terminal</code>, and ensure you are comfortable opening split terminals to monitor bot logs while testing commands.</p>
     </div>
 
     <div class="expected-output">
-        <h4>✅ Expected Output for Module 00</h4>
+        <h4>✅ Expected Output for Module 1</h4>
         <p>In your terminal, run the following two commands to check that both tools are available in your system PATH:</p>
         <pre><code>python --version
 docker --version</code></pre>
@@ -1410,9 +1410,9 @@ docker --version</code></pre>
         <em>Transition: With the base tools installed, let's look closely at how the system is designed and how it works.</em>
     </div>
 
-    <h2>Module 0: Core Concepts of Agentic Systems</h2>
+    <h2>Module 2: Core Concepts of Agentic Systems</h2>
     <div class="theory-box">
-        <h3>0.1 From Simple Chatbots to Independent Agentic Systems</h3>
+        <h3>2.1: From Simple Chatbots to Independent Agentic Systems</h3>
         <p>A common myth is that an "AI Agent" is just a chatbot with a longer system prompt. In reality, standard LLM setups and agentic systems differ in one key way: <strong>who controls what happens next</strong>:</p>
         
         <table>
@@ -1420,7 +1420,7 @@ docker --version</code></pre>
                 <tr>
                     <th>Approach</th>
                     <th>Control Flow</th>
-                    <th>State & Memory</th>
+                    <th>State &amp; Memory</th>
                     <th>Failure Handling</th>
                 </tr>
             </thead>
@@ -1439,14 +1439,14 @@ docker --version</code></pre>
                 </tr>
                 <tr>
                     <td><strong>3. Stateful Agentic System</strong><br>(Cyclic Graph / ReAct)</td>
-                    <td><strong>Dynamic & Cyclic:</strong> The LLM inspects state, chooses tools, observes outputs, and loops until done.</td>
+                    <td><strong>Dynamic &amp; Cyclic:</strong> The LLM inspects state, chooses tools, observes outputs, and loops until done.</td>
                     <td><strong>Saved Checkpoints:</strong> Full chat history + tool steps saved per user thread in PostgreSQL.</td>
                     <td><strong>Self-Correcting:</strong> Reads tool error messages, fixes its inputs, and tries again on its own.</td>
                 </tr>
             </tbody>
         </table>
 
-        <h3>0.2 How the ReAct (Reason + Act) Loop Works</h3>
+        <h3>2.2: How the ReAct (Reason + Act) Loop Works</h3>
         <p>Modern tool-using agents follow the <strong>ReAct (Reason + Act)</strong> pattern. Instead of forcing the LLM to guess an answer in one try, we put it inside a loop where it can use reliable software tools (databases, calculators, APIs) and see real results:</p>
         <ol>
             <li><strong>Loading State (Gathering Context):</strong> The workflow manager loads the user's message along with past chat messages and any earlier tool results from storage.</li>
@@ -1599,7 +1599,7 @@ docker --version</code></pre>
             </div>
         </div>
 
-        <h3>0.3 Core Building Blocks of Our Stack</h3>
+        <h3>2.3: Core Building Blocks of Our Stack</h3>
         <div class="pillar-grid">
             <div class="pillar-card">
                 <h4>1. Cyclic State Graph (LangGraph)</h4>
@@ -1615,7 +1615,7 @@ docker --version</code></pre>
             </div>
         </div>
 
-        <h3>0.4 System Architecture Diagram</h3>
+        <h3>2.4: System Architecture Diagram</h3>
         <p>The diagram below shows how data moves across the four layers of our system, from user messages on mobile/desktop down to lasting storage in PostgreSQL:</p>
         
         <div class="arch-diagram">
@@ -1786,7 +1786,7 @@ docker --version</code></pre>
             </div>
         </div>
 
-        <h3>0.5 End-to-End Request Lifecycle (Tracing a Single Message)</h3>
+        <h3>2.5: End-to-End Request Lifecycle (Tracing a Single Message)</h3>
         <p>To make it clear how these parts work together, follow what happens the moment a user sends <em>"What was Alice's total revenue?"</em> on Telegram:</p>
         <ol>
             <li><strong>Receiving the Message &amp; User ID:</strong> The Telegram Poller gets an HTTP JSON update with the message text and the sender's unique numeric <span class="inline-code">user_id</span> (e.g., <code>987654321</code>).</li>
@@ -1914,7 +1914,7 @@ docker --version</code></pre>
         <em>Transition: Now that we understand the loop and data flow, let's set up the base tools. For our agent to keep real long-term memory across chats, we first need a reliable database to act as its memory store. Let's set up the environment.</em>
     </div>
 
-    <h2>Module 1: Environment & Database Setup</h2>
+    <h2>Module 3: Environment &amp; Database Setup</h2>
     <div class="theory-box">
         <h3>Theory: Saving State Locally with Postgres</h3>
         <p>Memory in LangGraph needs lasting storage to save the graph's state at every step (called <strong>Supersteps</strong>). An in-memory dictionary (<span class="inline-code">MemorySaver</span>) erases everything as soon as your script restarts, and SQLite runs into file-locking errors when handling multiple async writes at once. <strong>PostgreSQL</strong> handles multiple simultaneous writes safely right out of the box.</p>
@@ -1922,7 +1922,7 @@ docker --version</code></pre>
     </div>
     
     <div class="step">
-        <h3>Step 1.1: Start PostgreSQL with Docker</h3>
+        <h3>Step 3.1: Start PostgreSQL with Docker</h3>
         <p>Ensure Docker Desktop is running, then run this in your terminal to create and start a database container:</p>
         <pre><code>docker run --name agent-postgres \
   -e POSTGRES_USER=agent_user \
@@ -1942,7 +1942,7 @@ docker --version</code></pre>
     </div>
 
     <div class="step">
-        <h3>Step 1.2: Set Up the Python Project</h3>
+        <h3>Step 3.2: Set Up the Python Project</h3>
         <p>Create a new project folder, set up a separate virtual environment, and install the needed packages:</p>
         <pre><code>python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
@@ -1955,13 +1955,13 @@ pip install langchain langgraph langchain-groq langchain-openai python-telegram-
                 <li><code>langchain-groq</code> / <code>langchain-openai</code>: Standard LLM clients that support structured tool calls.</li>
                 <li><code>python-telegram-bot</code>: Asynchronous Python wrapper around the Telegram Bot API.</li>
                 <li><code>psycopg</code> &amp; <code>psycopg-pool</code>: Modern PostgreSQL driver (v3) and connection pooler required by LangGraph's <code>PostgresSaver</code>.</li>
-                <li><code>pandas</code>, <code>sqlalchemy</code> &amp; <code>tabulate</code>: Tools for working with tables, running SQL queries, and formatting Markdown tables in Module 4.</li>
+                <li><code>pandas</code>, <code>sqlalchemy</code> &amp; <code>tabulate</code>: Tools for working with tables, running SQL queries, and formatting Markdown tables in Module 6.</li>
             </ul>
         </div>
     </div>
 
     <div class="step">
-        <h3>Step 1.3: Get Your API Keys</h3>
+        <h3>Step 3.3: Get Your API Keys</h3>
         <p>Before coding, you need API keys for both Telegram (receiving and sending messages) and your LLM provider (the AI model).</p>
         <ol>
             <li><strong>Telegram:</strong> Open the Telegram app, search for <code>@BotFather</code> (look for the verified blue checkmark). Send <code>/newbot</code>, follow the naming prompts, and copy the <strong>HTTP API Token</strong>.</li>
@@ -1974,7 +1974,7 @@ DB_URI="postgresql://agent_user:agent_pass@localhost:5432/agent_db"</code></pre>
     </div>
 
     <div class="expected-output">
-        <h4>✅ Expected Output for Module 1</h4>
+        <h4>✅ Expected Output for Module 3</h4>
         <p>Run <code>docker ps</code> in your terminal. You should see <code>agent-postgres</code> running with status <code>Up</code> on port <code>0.0.0.0:5432->5432/tcp</code>.</p>
         <p>Run <code>python -c "import langgraph, psycopg; print('Ready!')"</code>. It should print <code>Ready!</code> without any <span class="inline-code">ModuleNotFoundError</span> errors.</p>
     </div>
@@ -1983,9 +1983,9 @@ DB_URI="postgresql://agent_user:agent_pass@localhost:5432/agent_db"</code></pre>
         <em>Transition: Our database is running, and our setup is ready. Now it's time to build the "brain." We'll define the ReAct loop and connect it to our new database.</em>
     </div>
 
-    <h2>Module 2: Defining the ReAct Graph</h2>
+    <h2>Module 4: Defining the ReAct Graph</h2>
     <div class="theory-box">
-        <h3>Theory: Graph-Based Control Flow & State Reducers</h3>
+        <h3>Theory: Graph-Based Control Flow &amp; State Reducers</h3>
         <p>In standard scripts, functions run sequentially from top to bottom. In LangGraph, we build our agent as a <strong>state machine</strong> made of three main parts:</p>
         <ul>
             <li><strong>State (<span class="inline-code">AgentState</span>):</strong> A shared dictionary passed to every node. By marking <span class="inline-code">messages</span> with the <span class="inline-code">add_messages</span> helper, whenever a node returns <code>{"messages": [new_msg]}</code>, LangGraph <em>adds</em> it to the chat history instead of replacing older messages.</li>
@@ -2155,7 +2155,7 @@ DB_URI="postgresql://agent_user:agent_pass@localhost:5432/agent_db"</code></pre>
     </div>
     
     <div class="step">
-        <h3>Step 2.1: Build the State Machine</h3>
+        <h3>Step 4.1: Build the State Machine</h3>
         <p>Create a file named <span class="inline-code">agent.py</span> to set up the basic structure of your graph and check that database checkpoints are created:</p>
         <pre><code>import os
 from typing import TypedDict, Annotated
@@ -2214,7 +2214,7 @@ app = workflow.compile(checkpointer=checkpointer)</code></pre>
     </div>
 
     <div class="expected-output">
-        <h4>✅ Expected Output for Module 2</h4>
+        <h4>✅ Expected Output for Module 4</h4>
         <p>Temporarily add <code>print(app.get_graph().draw_mermaid())</code> at the bottom of <span class="inline-code">agent.py</span> and run <code>python agent.py</code> (remove the print statement afterward).</p>
         <p>You should see a printed Mermaid graph definition connecting <code>__start__</code>, <code>agent</code>, <code>tools</code>, and <code>__end__</code> in your terminal (you can paste it into <a href="https://mermaid.live" target="_blank">mermaid.live</a> to view it visually, with no extra packages required). If you inspect your Postgres database (using DBeaver, pgAdmin, or <code>docker exec -it agent-postgres psql -U agent_user -d agent_db -c "\dt"</code>), you will see four tables automatically created by <code>checkpointer.setup()</code>:</p>
         <ul>
@@ -2229,7 +2229,7 @@ app = workflow.compile(checkpointer=checkpointer)</code></pre>
         <em>Transition: The agent now has a brain and memory, but it's stuck inside our Python script. Let's connect it to Telegram so we can chat with it.</em>
     </div>
 
-    <h2>Module 3: Connecting to a Telegram Async Bot</h2>
+    <h2>Module 5: Connecting to a Telegram Async Bot</h2>
     <div class="theory-box">
         <h3>Theory: Stateful Conversations on Stateless Platforms</h3>
         <p>Messaging apps like Telegram send every incoming chat message as a separate, one-off event. To turn separate messages into one ongoing conversation, while keeping different users completely separate, we link each Telegram user's ID to LangGraph's checkpoints:</p>
@@ -2241,11 +2241,11 @@ app = workflow.compile(checkpointer=checkpointer)</code></pre>
     </div>
     
     <div class="step">
-        <h3>Step 3.1: Connecting with Long-Polling</h3>
+        <h3>Step 5.1: Connecting with Long-Polling</h3>
         <p>Create a file named <span class="inline-code">bot.py</span> to connect Telegram events to your compiled LangGraph <span class="inline-code">app</span>:</p>
         <pre><code>from telegram import Update
 from telegram.ext import ApplicationBuilder, MessageHandler, filters, ContextTypes
-from agent import app # Import the compiled graph from Module 2
+from agent import app # Import the compiled graph from Module 4
 import os
 from dotenv import load_dotenv
 
@@ -2287,13 +2287,13 @@ if __name__ == '__main__':
     </div>
 
     <div class="expected-output">
-        <h4>✅ Expected Output for Module 3</h4>
+        <h4>✅ Expected Output for Module 5</h4>
         <ol>
             <li>Run <code>python bot.py</code> in your terminal. You should see <code>Bot is polling... Waiting for messages from Telegram.</code></li>
             <li>Open the Telegram app on your phone or desktop.</li>
-            <li>Search for the bot you created in Step 1.3 (using the username ending in <code>bot</code>).</li>
+            <li>Search for the bot you created in Step 3.3 (using the username ending in <code>bot</code>).</li>
             <li>Click <strong>START</strong> or send a message like <em>"Hello"</em>.</li>
-            <li>Your bot should reply instantly with <code>I am alive.</code> (our mocked LLM response from Module 2), confirming the full connection works from Telegram &rarr; Python &rarr; Postgres &rarr; Telegram.</li>
+            <li>Your bot should reply instantly with <code>I am alive.</code> (our mocked LLM response from Module 4), confirming the full connection works from Telegram &rarr; Python &rarr; Postgres &rarr; Telegram.</li>
         </ol>
     </div>
 
@@ -2301,7 +2301,7 @@ if __name__ == '__main__':
         <em>Transition: We now have a reliable agent with memory connected right to your phone. Let's replace the placeholder reply with a real data assistant: an agent that can run Exploratory Data Analysis (EDA) with SQL on its own.</em>
     </div>
 
-    <h2>Module 4: Data Science Use Case: Text-to-SQL EDA Agent</h2>
+    <h2>Module 6: Data Science Use Case: Text-to-SQL EDA Agent</h2>
     <div class="theory-box">
         <h3>Theory: Running SQL &amp; Automatic Error Fixing</h3>
         <p>Standard vector-based RAG (Retrieval-Augmented Generation) struggles with table data, because splitting rows into text chunks breaks the math and makes calculations like <code>SUM</code>, <code>AVG</code>, or <code>GROUP BY</code> unreliable.</p>
@@ -2309,12 +2309,12 @@ if __name__ == '__main__':
         <ul>
             <li><strong>Docstrings as Tool Schemas:</strong> The <code>@tool</code> decorator reads your Python function name, inputs, and docstring to build a JSON schema for the LLM. Listing the exact table name (<code>sales</code>) and column types in the docstring guides the LLM so it writes accurate queries on the first try.</li>
             <li><strong>Automatic Error Fixing:</strong> If the LLM makes up a column name or writes invalid PostgreSQL syntax, our <code>try/except</code> block catches the database error and sends the error text back <em>as a tool result</em> instead of crashing the program. On the next loop, the LLM reads the Postgres error, spots its mistake, and writes a fixed query on its own.</li>
-            <li><strong>Quick Graph Setup (<span class="inline-code">create_agent</span>):</strong> Once you understand how nodes, conditional edges, and state updates work behind the scenes (Module 2), LangGraph's prebuilt <code>create_agent</code> builds that exact ReAct loop in a single line while still working smoothly with our PostgreSQL <code>checkpointer</code>.</li>
+            <li><strong>Quick Graph Setup (<span class="inline-code">create_agent</span>):</strong> Once you understand how nodes, conditional edges, and state updates work behind the scenes (Module 4), LangGraph's prebuilt <code>create_agent</code> builds that exact ReAct loop in a single line while still working smoothly with our PostgreSQL <code>checkpointer</code>.</li>
         </ul>
     </div>
 
     <div class="step">
-        <h3>Step 4.1: Add Sample Data &amp; Create the SQL Tool</h3>
+        <h3>Step 6.1: Add Sample Data &amp; Create the SQL Tool</h3>
         <p>Replace the contents of <span class="inline-code">agent.py</span> to add a sample <span class="inline-code">sales</span> table in PostgreSQL, connect the <span class="inline-code">sql</span> tool, and set up the <code>openai/gpt-oss-120b</code> model:</p>
         <pre><code>import os
 from psycopg.rows import dict_row
@@ -2333,7 +2333,7 @@ load_dotenv()
 DB_URI = os.getenv("DB_URI")
 engine = create_engine(DB_URI)
 
-# 0. Initialize PostgreSQL Checkpointer (Persisted from Module 2)
+# 0. Initialize PostgreSQL Checkpointer (Persisted from Module 4)
 pool = ConnectionPool(
     conninfo=DB_URI,
     max_size=20,
@@ -2424,7 +2424,7 @@ app = create_agent(llm, tools, checkpointer=checkpointer)</code></pre>
     </div>
 
     <div class="expected-output">
-        <h4>✅ Expected Output for Module 4 (Talking to your Bot)</h4>
+        <h4>✅ Expected Output for Module 6 (Talking to your Bot)</h4>
         <ol>
             <li>Stop your running bot (<kbd>Ctrl+C</kbd>) and restart it with <code>python bot.py</code> so it loads the updated <span class="inline-code">agent.py</span> and seeds the <code>sales</code> table.</li>
             <li>In a second terminal, run the command below to inspect the seeded <code>sales</code> table in tabular form before asking the bot:
@@ -2442,7 +2442,7 @@ app = create_agent(llm, tools, checkpointer=checkpointer)</code></pre>
         <em>Transition: Your agent can now query PostgreSQL and reply with exact numbers. What if a user asks to "draw a bar chart" or "send an image"? Let's extend our agent with a second tool that turns SQL results into PNG charts and delivers them directly in Telegram.</em>
     </div>
 
-    <h2>Module 5: Adding a New Tool (Chart Image Generator)</h2>
+    <h2>Module 7: Adding a New Tool (Chart Image Generator)</h2>
     <div class="theory-box">
         <h3>Theory: Multi-Tool Routing &amp; Sending Files Through Telegram</h3>
         <p>One of the biggest benefits of agentic graphs is how easy it is to add new skills. You do not write <code>if/else</code> rules to decide when to run SQL versus when to draw a chart. Instead, you add a second <code>@tool</code> function to your <code>tools</code> list, and the LLM chooses the right tool by reading each docstring.</p>
@@ -2531,13 +2531,13 @@ app = create_agent(llm, tools, checkpointer=checkpointer)</code></pre>
     </div>
 
     <div class="step">
-        <h3>Step 5.1: Install Matplotlib</h3>
+        <h3>Step 7.1: Install Matplotlib</h3>
         <p>Inside your active virtual environment, install <code>matplotlib</code> so Python can render chart images to disk:</p>
         <pre><code>pip install matplotlib</code></pre>
     </div>
 
     <div class="step">
-        <h3>Step 5.2: Add the <code>chart</code> Tool in <span class="inline-code">agent.py</span></h3>
+        <h3>Step 7.2: Add the <span class="inline-code">chart</span> Tool in <span class="inline-code">agent.py</span></h3>
         <p>Update <span class="inline-code">agent.py</span> to define the new <code>chart</code> tool and register both tools in <code>tools = [sql, chart]</code>:</p>
         <pre><code>import os
 import uuid
@@ -2676,7 +2676,7 @@ app = create_agent(llm, tools, checkpointer=checkpointer)</code></pre>
     </div>
 
     <div class="step">
-        <h3>Step 5.3: Update <span class="inline-code">bot.py</span> to Deliver Images &amp; Handle API Retries</h3>
+        <h3>Step 7.3: Update <span class="inline-code">bot.py</span> to Deliver Images &amp; Handle API Retries</h3>
         <p>Update <span class="inline-code">bot.py</span> so it detects any <code>CHART_SAVED:</code> marker created in the current turn, uploads the image with <code>reply_photo</code>, cleans up the temporary PNG, and retries automatically if Groq returns a transient <code>tool_use_failed</code> error:</p>
         <pre><code>import os
 from dotenv import load_dotenv
@@ -2754,7 +2754,7 @@ DELETE FROM checkpoints WHERE thread_id = 'YOUR_USER_ID';
     </div>
 
     <div class="expected-output">
-        <h4>✅ Expected Output for Module 5 (Charts on Telegram)</h4>
+        <h4>✅ Expected Output for Module 7 (Charts on Telegram)</h4>
         <ol>
             <li>Stop your running bot (<kbd>Ctrl+C</kbd>) and restart it with <code>python bot.py</code> so it loads both tools.</li>
             <li>Message your Telegram bot: <em>"Draw a bar chart of total revenue by product."</em></li>
@@ -2773,10 +2773,10 @@ DELETE FROM checkpoints WHERE thread_id = 'YOUR_USER_ID';
         <h3>Course Wrap-Up</h3>
         <p>Over this course, you moved past single-prompt chat wrappers and built a stateful AI agent that can hold multi-turn conversations, query a live relational database, fix its own SQL mistakes, and generate chart images delivered straight to Telegram.</p>
         <ul>
-            <li><strong>Isolated Local Setup (Module 00 &amp; Module 1):</strong> Separated your Python packages in a virtual environment and ran PostgreSQL inside Docker on port <code>5432</code>.</li>
-            <li><strong>ReAct Control Flow &amp; Checkpoints (Module 0 &amp; Module 2):</strong> Built a looping reasoning and tool-calling workflow backed by <code>PostgresSaver</code> so each user's chat history stays saved and separate by <code>thread_id</code>.</li>
-            <li><strong>Async Chat Interface (Module 3):</strong> Connected your graph to Telegram using non-blocking polling so users can chat naturally across turns.</li>
-            <li><strong>Text-to-SQL &amp; Multi-Tool Charts (Module 4 &amp; Module 5):</strong> Added a <code>sql</code> tool for data analysis and a <code>chart</code> tool using <code>matplotlib</code> to render and send PNG charts in Telegram.</li>
+            <li><strong>Isolated Local Setup (Module 1 &amp; Module 3):</strong> Separated your Python packages in a virtual environment and ran PostgreSQL inside Docker on port <code>5432</code>.</li>
+            <li><strong>ReAct Control Flow &amp; Checkpoints (Module 2 &amp; Module 4):</strong> Built a looping reasoning and tool-calling workflow backed by <code>PostgresSaver</code> so each user's chat history stays saved and separate by <code>thread_id</code>.</li>
+            <li><strong>Async Chat Interface (Module 5):</strong> Connected your graph to Telegram using non-blocking polling so users can chat naturally across turns.</li>
+            <li><strong>Text-to-SQL &amp; Multi-Tool Charts (Module 6 &amp; Module 7):</strong> Added a <code>sql</code> tool for data analysis and a <code>chart</code> tool using <code>matplotlib</code> to render and send PNG charts in Telegram.</li>
         </ul>
     </div>
 
